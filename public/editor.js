@@ -117,8 +117,8 @@ byId('deleteEditPreset').onclick=()=>{ const selected=byId('editPresets').value;
 
 
 let scene
-let thumbnail, previewBase, previewKey, sampleKey, dragBase
-let bars, rasterKey, raster, lookGeometry, smartPreviewing=false, smartFrame=0
+let thumbnail, previewBase, previewKey, sampleKey, maskSource
+let bars, rasterKey, raster, lookGeometry
 const framed=wireFramed({
   image:()=>bitmap,current:()=>draft??timeline?.current,
   update(next,live){
@@ -156,14 +156,16 @@ const syncDesign=wireDesign({
 const showPanels = wirePanels({
   tweak(key,value) {
     draft = manual(draft ?? timeline.current,key,value)
-    refresh()
+    const reset=byId(key).nextElementSibling
+    reset.firstElementChild.textContent=(value>0?'+':'')+value
+    reset.disabled=value===0
+    dragPreview()
   },
   smart(settings,previewOnly=false) {
-    smartPreviewing = previewOnly
     const state = draft ?? timeline.current
     if (!previewOnly && state.smart?.strength===0) settings.strength=100
     draft = auto(state,scene,settings)
-    if (previewOnly) { if (!smartFrame) smartFrame=requestAnimationFrame(()=>{ smartFrame=0; refresh() }) }
+    if (previewOnly) { byId('mix').textContent=settings.strength+'%';dragPreview() }
     else finishSlider()
   },
   commit: finishSlider
@@ -176,7 +178,7 @@ for (const [name,title,min,initial] of advancedControls) {
   const label=document.createElement('label'); label.textContent=title; label.htmlFor='advanced-'+name
   const input=document.createElement('input'); input.id='advanced-'+name; input.type='range'; input.min=min; input.max=100; input.value=initial
   const output=document.createElement('output'); output.textContent=String(initial)
-  input.oninput=() => { const edit=draft ?? timeline.current; draft={...edit,effects:{...(edit.effects || {}),[name]:input.valueAsNumber}}; refresh() }
+  input.oninput=() => { const edit=draft ?? timeline.current; draft={...edit,effects:{...(edit.effects || {}),[name]:input.valueAsNumber}}; output.textContent=input.value; dragPreview() }
   for (const type of ['change','blur','pointercancel']) input.addEventListener(type,finishSlider)
   row.append(label,input,output); advancedDiv.append(row)
 }
@@ -191,7 +193,8 @@ for(const name of effectNames){
     const edit=draft??timeline.current
     draft={...edit,effects:{...(edit.effects||{}),seed:Number(byId('effectSeed').value||0),[name]:input.valueAsNumber}}
     byId('effectPreset').value=''
-    refresh()
+    output.textContent=input.value
+    dragPreview()
   }
   for(const type of ['change','blur','pointercancel']) input.addEventListener(type,finishSlider)
   row.append(label,input,output); effectsDiv.append(row)
@@ -386,9 +389,9 @@ for(const key of maskKeys) {
   const masks=edit.masks.slice()
   masks[index]={...masks[index],[key]:Number(byId(id).value),localTone:true}
   draft={...edit,masks}
-  refresh()
+  dragPreview(['opacity','diameter','feather'].includes(key))
 }
-  byId(id).onchange=finishSlider
+  for(const event of ['change','blur','pointercancel'])byId(id).addEventListener(event,finishSlider)
 }
 let busy = false
 let holdingBefore = false
@@ -426,9 +429,10 @@ function baseFrame() {
   const tones=resolved(edit)
   const crop=shownCrop(edit)
   const geometry=JSON.stringify(crop)
-  const rasterGeometry=geometry+(smartPreviewing?':fast':':full')
+  const limit=draft?416:1280
+  const rasterGeometry=geometry+':'+limit
   if(rasterGeometry!==rasterKey){
-    raster=smartPreviewing?sample(bitmap,640,crop):(geometry===JSON.stringify(full)?original:sample(bitmap,1280,crop))
+    raster=!draft&&geometry===JSON.stringify(full)?original:sample(bitmap,limit,crop)
     rasterKey=rasterGeometry
   }
   let film=filmSettings(edit)
@@ -442,12 +446,17 @@ function baseFrame() {
     lookGeometry=geometry
   }
   if(previewKey!==key) {
-    const data=developPhoto(raster,currentLook(),edit.amount,tones,colorBeforeEffects)
-    const withEffects=applyEffects(data,raster.width,raster.height,film||{},edit.effects?.seed||0)
+    // A local adjustment changes only the mask pass. Reuse the underlying grade.
+    const baseKey=JSON.stringify([edit.look,edit.amount,tones,film,colorBeforeEffects])
+    let withEffects=maskSource?.pixels
+    if(!maskSource||maskSource.raster!==raster||maskSource.key!==baseKey){
+      const data=developPhoto(raster,currentLook(),edit.amount,tones,colorBeforeEffects)
+      withEffects=applyEffects(data,raster.width,raster.height,film||{},edit.effects?.seed||0)
+      maskSource=draft&&edit.masks?.length?{raster,key:baseKey,pixels:withEffects}:null
+    }
     const withMasks=applyMasks(withEffects,raster.width,raster.height,edit.masks||[],0,raster.height,{image:bitmap,crop})
     previewBase=new ImageData(withMasks,raster.width,raster.height)
     previewKey=key
-    dragBase=null
   }
   if(!byId('mixer').hidden && sampleKey!==key) {
     const thumb=edit.crop?sample(bitmap,200,crop):thumbnail
@@ -461,21 +470,19 @@ function baseFrame() {
   return previewBase
 }
 
+function dragPreview(overlay=false){
+  if(holdingBefore)return
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(()=>{
+    if(overlay&&draft)drawMaskOverlay(draft)
+    renderPreview()
+  })
+}
 function renderPreview() {
-  let base=baseFrame()
+  const base=baseFrame()
   const edit=draft??timeline.current
   const film=filmSettings(edit)
   const color=film||edit.masks?.length?null:edit.color
-  // A transient smaller raster keeps large photos interactive. Rebuild it
-  // only when the underlying look, tone settings or source image changes.
-  if(draft && !film && !edit.masks?.length && !byId('mixer').hidden && Math.max(base.width,base.height)>560) {
-    if(!dragBase) {
-      const small=sample(bitmap,560,shownCrop(draft))
-      const graded=developPhoto(small,currentLook(),draft.amount,resolved(draft))
-      dragBase=new ImageData(graded,small.width,small.height)
-    }
-    base=dragBase
-  }
   if(preview.width!==base.width) preview.width=base.width
   if(preview.height!==base.height) preview.height=base.height
   syncMaskCanvas()
@@ -842,12 +849,13 @@ byId('file').onchange = event => {
 // step also produces a change event, without any delay or debounce timer.
 slider.oninput = () => {
   draft = {...timeline.current, amount: slider.valueAsNumber}
-  refresh()
+  slider.style.setProperty('--progress',draft.amount+'%')
+  byId('value').dataset.number=draft.amount
+  byId('value').textContent=draft.amount+'%'
+  dragPreview()
 }
 
 function finishSlider() {
-  if (smartFrame) cancelAnimationFrame(smartFrame); smartFrame=0
-  smartPreviewing=false
   if (!draft) return
   timeline.record(draft)
   draft = null

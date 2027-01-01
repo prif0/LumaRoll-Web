@@ -150,7 +150,11 @@ function wireStrips(){
     }
     const r=row.getBoundingClientRect()
     const zoom=Number(getComputedStyle(document.body).zoom)||1
-    const top=r.top/zoom+(row.matches('.dialStrip')?4:Math.min(14,r.height/(2*zoom)))
+    // Center on artwork, excluding the caption underneath it.
+    const artwork=row.querySelector('button:not([hidden]) canvas,button:not([hidden]) span:has(svg)')
+    const target=artwork?.getBoundingClientRect()
+    const center=target?.height?target:r
+    const top=(center.top+center.height/2)/zoom
     Object.assign(arrows.style,{left:r.left/zoom+'px',top:top+'px',width:r.width/zoom+'px'})
     directions[0].disabled=row.scrollLeft<1
     directions[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-1
@@ -167,6 +171,7 @@ function wireStrips(){
   })
   document.addEventListener('pointerout',e=>{if(!e.relatedTarget)track(null)})
   document.addEventListener('scroll',()=>{if(row)update()},true)
+  document.addEventListener('animationend',e=>{if(row&&e.target.contains(row))update()})
   window.addEventListener('resize',()=>track(null))
   document.addEventListener('click',e=>{if(!arrows.contains(e.target))track(null)})
 }

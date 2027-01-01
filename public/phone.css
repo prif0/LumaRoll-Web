@@ -127,6 +127,8 @@
   #masks .modes button[aria-pressed=true] { color:#11100f; background:var(--gold); box-shadow:none }
   .maskHelp { align-items:center; height:44px; font-size:13px; color:var(--muted) }
   #masks .dialStrip { height:50px }
+  #masks .dial { grid-template-columns:88px minmax(0,1fr) 42px; gap:10px }
+  #masks .dial output { text-align:right; font-variant-numeric:tabular-nums }
   #masks .dialStrip span { border:0; background:none; line-height:16px }
   #masks .cropRow { margin-top:16px }
   #masks #maskLayersLabel { font-size:13px; margin:10px 0 }

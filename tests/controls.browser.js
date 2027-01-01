@@ -25,6 +25,11 @@ export async function checkControls(browser,host){
   for(const [panel,selector] of [['library','.categories'],['library','.prints'],['adjustments','#adjustments .dialStrip'],['effects','#effectDials .dialStrip'],['framed','#ratios']]){
     await page.click('[data-panel='+panel+']')
     await page.locator(selector).hover()
+    const strip=page.locator(selector)
+    const target=selector==='.prints'?page.locator('#neutral'):selector.includes('dialStrip')?strip.locator('button span').first():strip
+    const box=await target.boundingBox()
+    const arrow=await page.locator('.pageArrows button:last-child').boundingBox()
+    assert.ok(Math.abs(arrow.y+arrow.height/2-box.y-box.height/2)<2,selector)
     await page.click('.pageArrows button:last-child')
     await page.waitForFunction(s=>document.querySelector(s).scrollLeft>5,selector)
     await page.click('.pageArrows button:first-child')

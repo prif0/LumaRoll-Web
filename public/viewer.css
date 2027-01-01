@@ -127,7 +127,8 @@ html[data-phone] #effects .dialStrip,html[data-phone] #adjustments .dialStrip { 
   dialog[open]::backdrop { animation:shade .2s ease-out }
   #drawer[open] { animation-name:enterDrawer }
   .phoneSheet[open] { transform-origin:bottom center }
-  aside>fieldset:not([hidden]),#library:not([hidden]),.dial.selected,#coach:not([hidden]),#topics details[open] p,.pageArrows:not([hidden]),.proHeader { animation:revealPanel .18s ease-out }
+  aside>fieldset:not([hidden]),#library:not([hidden]),.dial.selected,#coach:not([hidden]),#topics details[open] p,.proHeader { animation:revealPanel .18s ease-out }
+  .pageArrows:not([hidden]) { animation:shade .12s ease-out }
   #sampleToggle span,#viewSwitch span:after { transition:transform .26s ease,margin-left .26s ease }
   #sampleToggle,#samples button,#tools button,.dialStrip button span,.pageArrows button { transition:background-color .16s,color .16s,opacity .15s,transform .16s }
   #sampleToggle:active,.pageArrows button:active { transform:scale(.95) }

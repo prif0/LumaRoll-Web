@@ -316,8 +316,6 @@ aside>.line:first-child{gap:4px}
 #advancedDials {margin-top:16px}
 #advancedDials > summary {cursor:pointer;padding:12px;border:1px solid var(--edge);border-radius:10px;color:var(--paper);background:#24221e}
 #advancedDials > summary:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
-input[type=range]:active::-webkit-slider-thumb {transform:scale(1.6)}
-input[type=range]:active::-moz-range-thumb {transform:scale(1.6)}
 /* Editor appearance themes */
 html[data-custom-theme] {background:var(--theme-bg)}
 html[data-custom-theme] header {background:var(--theme-header)}
