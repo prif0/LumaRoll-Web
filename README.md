@@ -1,12 +1,30 @@
-# LumaRoll Web
+# LumaRoll for web and iPhone
 
-[Open the live viewer](https://prif0.github.io/LumaRoll-Web/)
+[Open the web editor](https://prif0.github.io/LumaRoll-Web/) · [Download the unsigned iPhone IPA](https://github.com/prif0/LumaRoll-Web/releases/download/ios-v1.15.0/LumaRoll.ipa) · [iOS source](https://github.com/prif0/LumaRoll/tree/53706db3f52273418fe5a87042052b7c20784f55)
 
 Try the LumaRoll iPhone photo editor in your browser. The viewer opens with an Amalfi coast photograph and the Riviera look at 80%. Pick a different shot, adjust the grade, compare it with the original and save the result. No account or API key is needed.
 
 ![LumaRoll phone viewer with sample photos and editing controls](docs/viewer.png)
 
-## Try it
+## Use the web version
+
+Open the [live editor](https://prif0.github.io/LumaRoll-Web/) in your browser. No installation is required. On iPhone, you can also open it in Safari and choose **Share → Add to Home Screen**.
+
+## Install the native iPhone version
+
+LumaRoll **1.15.0 (build 17)** requires a physical iPhone running **iOS 17 or later**. The original IPA is unsigned. You need a computer and your own Apple Account to sign it before installation.
+
+1. Download **LumaRoll.ipa** from the [iOS release](https://github.com/prif0/LumaRoll-Web/releases/tag/ios-v1.15.0). The source ZIP on that page contains the web project.
+2. Install [Sideloadly](https://sideloadly.io/) on Windows or macOS. Connect your unlocked iPhone by USB and trust your computer if prompted.
+3. Select your iPhone in Sideloadly, drag in the IPA, enter your Apple Account and click **Start**. Follow the signing prompts on your computer.
+4. If prompted, trust your developer profile under **Settings → General → VPN & Device Management**. If iOS requests Developer Mode, enable it under **Settings → Privacy & Security**, restart and confirm.
+5. Open LumaRoll once before using the Photos share extension. Shared profiles and direct imports depend on App Group provisioning. See the [sharing guide](https://github.com/prif0/LumaRoll/blob/53706db3f52273418fe5a87042052b7c20784f55/SHARING.md) for clipboard alternatives.
+
+[Free Apple provisioning](https://developer.apple.com/help/account/basics/about-your-developer-account) expires after seven days. Refresh the app with the same account and bundle ID before expiry. Export important edits before deleting the app, which removes its local projects.
+
+The MIT license in this repository covers the web code only. The native build includes separate third-party model notices. See the [native project](https://github.com/prif0/LumaRoll/tree/53706db3f52273418fe5a87042052b7c20784f55) for the iOS code and model provenance.
+
+## Try the web editor
 
 Open **First edit guide** for a seven-step walkthrough. The **?** button explains the active tool and opens the full help list. On a phone, find both in the top-left menu. Click **Sample photos** on desktop to hide or show the examples. Your browser remembers this choice. Hover over a scrolling row for paging arrows, or swipe on touchscreens. Crop includes an **Edges & profiles** panel for precise adjustments.
 
