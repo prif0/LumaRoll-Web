@@ -80,13 +80,22 @@ html body #exportDouble { order:1; width:18px; height:18px; margin:0 }
 html body #exportDialog label { min-height:36px }
 html[data-phone] .phoneSheet #reset span { display:inline; font-size:13px }
 html[data-phone] .phoneSheet #reset { width:100%; font-size:13px }
-html[data-phone] body #mixer { grid-template-rows:35px 35px 33px 1fr; gap:0; overflow:hidden; padding:2px 8px }
+html[data-phone] body #mixer { grid-template-rows:1fr 1.1fr 1fr 2fr; gap:0; overflow:hidden; padding:4px 14px 7px }
+html[data-phone] #mixer #seasons button { min-width:0 }
+html[data-phone] #mixer .mixer-head { gap:4px }
+html[data-phone] #mixer #clearColor { padding-inline:3px }
 html[data-phone] body #mixer .color-actions { grid-row:3; margin:0; padding:0; gap:6px }
 html[data-phone] #mixer :is(button,#channel) { min-height:30px; font-size:11px }
 html[data-phone] #mixer #channel { min-height:0 }
-html[data-phone] #mixer #colorDials { grid-row:4; min-width:0 }
-html[data-phone] #mixer #colorDials .dialStrip { height:34px }
-html[data-phone] #mixer #colorDials .dial { height:36px; margin:0 }
+html[data-phone] #mixer #colorDials { grid-row:4; min-width:0; display:grid; grid-template-rows:1fr 1fr }
+html[data-phone] #mixer #colorDials .dialStrip { height:auto; gap:0 }
+html[data-phone] #mixer #colorDials .dialStrip button { flex:1; min-width:0; height:100%; font-size:14px; font-weight:600 }
+html[data-phone] #mixer #colorDials .dialStrip button[aria-pressed=true]::after { width:22px; bottom:1px }
+@media (max-width:360px) {
+  html[data-phone] #mixer #colorDials .dialStrip button { font-size:13px }
+}
+html[data-phone] #mixer #colorDials .dial { height:auto; margin:0; grid-template-columns:72px 1fr 36px }
+html[data-phone] #mixer #colorDials output { text-align:right }
 html[data-phone] #mixer #colorDials input { height:34px }
 html[data-phone] #mixer #mixStatus:not(:empty) { position:absolute; bottom:100%; inset-inline:8px; background:#191817ed; padding:6px; border-radius:8px; pointer-events:none }
 html[data-phone] body main aside { position:relative }
