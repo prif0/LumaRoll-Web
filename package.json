@@ -1,0 +1,16 @@
+{
+  "name": "lumaroll-web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.js",
+    "check": "npm test && npm run test:browser",
+    "release": "node scripts/package-release.js",
+    "test:static": "npm run release && node tests/static.browser.js"
+  },
+  "devDependencies": { "playwright-core": "1.65.2" }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100f">
+  <title>LumaRoll · iPhone editor preview</title>
+  <link rel="icon" href="./public/icon.png">
+  <link rel="stylesheet" href="./public/editor.css">
+  <link rel="stylesheet" id="phoneStyles" media="(max-width:760px), (max-height:500px) and (max-width:960px)" href="./public/phone.css">
+  <script type="module" src="./public/editor.js"></script>
+  <script type="module" src="./public/themes.js"></script>
+</head>
+<body>
+<nav id="sampleRail" aria-label="Viewer controls">
+  <h2>Sample photos</h2>
+  <div id="samples" role="group" aria-label="Load a sample photo"></div>
+  <button type="button" id="sampleOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Open photo</button>
+  <p id="sampleStatus" role="status">Each sample starts a new edit.</p>
+</nav>
+<header>
+  <button type="button" role="switch" aria-checked="false" id="viewSwitch"><span></span>Mobile view</button>
+  <h1><img src="./public/icon.png" width="35" height="35" alt="">LumaRoll</h1>
+  <input hidden type="file" id="file" multiple accept="image/jpeg,image/png,image/webp,video/*">
+  <button id="open" disabled><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Open photo</button>
+    <button id="openBatch" type="button" hidden>Batch edit</button>
+  <button id="export" disabled><span>Save PNG</span><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+  <button id="exportOptions" disabled><span>Export options</span></button>
+  <button id="historyButton" type="button" disabled>Edit history</button>
+  <button id="projectButton" disabled><span>Project</span></button>
+  <button id="themeButton" type="button">Theme</button>
+  </header>
+<main>
+  <section class="work" aria-label="Preview">
+    <div id="stage">
+      <canvas id="preview" aria-label="Photo preview"></canvas>
+      <div id="cropLayer" hidden><div id="cropBox"></div></div>
+    </div>
+    <footer>
+      <span id="label">Loading Amalfi…</span>
+      <div class="history" role="group" aria-label="Edit history and comparison">
+        <button id="undo" type="button" aria-label="Undo" aria-keyshortcuts="Control+z Meta+z" title="Undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg>
+          <span>Undo</span>
+        </button>
+        <button id="before" type="button" aria-pressed="false" disabled>Before</button>
+        <button id="redo" type="button" aria-label="Redo" aria-keyshortcuts="Control+Shift+z Meta+Shift+z" title="Redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v3"/></svg>
+          <span>Redo</span>
+        </button>
+      </div>
+      <span id="size"></span>
+    </footer>
+  </section>
+  <aside aria-label="Photo editor">
+    <div class="edit-transfer" role="group" aria-label="Copy editing settings"><button id="copyEdits" type="button" disabled>Copy edits</button><button id="pasteEdits" type="button" disabled>Paste edits</button><span id="transferStatus" role="status" aria-live="polite"></span></div>
+        <div class="line">
+      <div id="tools" role="group" aria-label="Editor tools">
+      <span class="tool-heading">Presets</span>
+      <button aria-pressed="true" data-panel="library">Looks</button>
+      <span class="tool-heading">Color</span>
+      <button aria-pressed="false" data-panel="adjustments">Adjust</button>
+      <button aria-pressed="false" data-panel="smart">Smart</button>
+      <button aria-pressed="false" data-panel="mixer">HSL</button>
+      <span class="tool-heading detail-heading">Detail</span>
+      <button aria-pressed="false" data-panel="effects">Effects</button>
+      <button aria-pressed="false" data-panel="masks">Masks</button>
+      <span class="tool-heading composition-heading">Composition</span>
+      <button aria-pressed="false" data-panel="framed">Crop</button>
+      <button hidden aria-pressed="false" data-panel="motion">Video</button>
+      <button aria-pressed="false" data-panel="design">Studio &amp; frames</button>
+      </div>
+      <button id="reset" aria-label="Reset" title="Reset entire edit" disabled><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 2.1 8"/></svg><span>Reset</span></button>
+    </div>
+    <section id="library">
+    <div class="browse">
+      <button id="original" disabled><canvas id="neutral" class="mobile"></canvas>Original</button>
+      <select id="family" aria-label="Look family">
+        <option>All</option>
+        <option>Picks</option><option>Favorites</option>
+      </select>
+      <button id="favorite" aria-label="Favorite" aria-pressed="false" title="Favorite" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.7 12.7C-2.5 6.4 6.2-.9 12 5.6c5.8-6.5 14.5.8 8.3 7.1Z"/></svg>
+      </button>
+    </div>
+    <div id="looks" role="group" aria-label="Select a look"></div>
+    <p id="empty" hidden>Choose a look in All, then tap the heart to save it here.</p>
+    <div class="adjust">
+      <div class="line"><label for="intensity">Intensity</label><span id="active"></span><output for="intensity" id="value">75%</output></div>
+      <input type="range" id="intensity" min="0" max="100" value="75" disabled>
+    </div>
+    <details class="edit-presets"><summary>My presets</summary><label for="presetName">Name</label><input id="presetName" maxlength="64" placeholder="Preset name"><button type="button" id="saveEditPreset">Save look + edits</button><label for="editPresets">Saved presets</label><select id="editPresets"><option value="">Choose a preset</option></select><button type="button" id="applyEditPreset">Apply</button><button type="button" id="deleteEditPreset">Delete</button><p id="presetStatus" role="status"></p></details>
+    </section>
+    <fieldset id="adjustments" hidden aria-label="Adjustments"></fieldset>
+    <fieldset id="smart" hidden aria-label="Smart corrections">
+      <div class="modes">
+        <button id="auto" aria-pressed="false">Auto</button>
+        <button id="low" aria-pressed="false">Low light</button>
+      </div>
+      <div class="modes" role="group" aria-label="Brightness">
+        <button data-brightness="Darker">Darker</button>
+        <button data-brightness="Balanced">Balanced</button>
+        <button data-brightness="Lighter">Lighter</button>
+      </div>
+      <div class="modes" role="group" aria-label="Mood">
+        <button data-mood="Soft">Soft</button>
+        <button data-mood="Natural">Natural</button>
+        <button data-mood="Bold">Bold</button>
+      </div>
+      <div class="line"><label for="strength">Strength</label><output id="mix" for="strength">100%</output></div>
+      <input id="strength" type="range" min="0" max="100" value="100">
+      <p>Fine-tune the result in Adjust.</p>
+    </fieldset>
+    <fieldset id="mixer" hidden disabled aria-label="Color mixer">
+      <div id="seasons" role="group" aria-label="Season presets"></div>
+      <div class="mixer-head">
+        <button id="picker" aria-pressed="false" title="Pick a color from the photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l3-3a2.8 2.8 0 0 1 4 4l-3 3m-7-6 9 9M13 6 4 15l-1 6 6-1 9-9M6 14h8"/></svg>
+          <span>Pick color</span>
+        </button>
+        <button id="clearColor">Clear HSL</button>
+      </div>
+      <div id="channels" role="group" aria-label="Color ranges"></div>
+      <div class="color-actions">
+        <strong id="channel">Red</strong>
+        <button id="accent">Boost</button>
+        <button id="isolate" aria-pressed="false">Keep only</button>
+      </div>
+      <div id="colorDials"></div>
+      <p id="mixStatus" role="status"></p>
+    </fieldset>
+    <fieldset id="framed" hidden disabled aria-label="Framed crop">
+      <div class="cropRow">
+        <button id="trim">Auto crop</button>
+        <button id="rotate">Rotate 90°</button>
+        <button id="mirror" aria-pressed="false">Mirror</button>
+        <button id="clearCrop">Reset crop</button>
+      </div>
+      <div id="ratios" role="group" aria-label="Aspect ratio"></div>
+      <div class="cropAxis"><select id="cropAxis" aria-label="Crop control"><option value="zoom">Zoom</option><option value="angle">Angle</option><option value="x">Horizontal</option><option value="y">Vertical</option></select><input type="range" step=".01" id="cropDial" aria-label="Crop adjustment"><output id="cropValue" for="cropDial"></output></div>
+      <div class="cropRow cropSummary">
+        <output id="croppedSize"></output>
+        <button id="cropView" aria-pressed="false">Preview crop</button>
+      </div>
+      <div id="insets"></div>
+      <p id="cropNote" role="status"></p>
+      <h2>Crop profiles</h2>
+      <div class="cropRow">
+        <select id="profileList" aria-label="Saved crop profile"></select>
+        <button id="applyProfile">Apply</button>
+        <button id="deleteProfile">Delete</button>
+      </div>
+      <div class="cropRow">
+        <input id="profileName" maxlength="48" type="text" value="Framed" autocomplete="off" aria-label="Crop profile name">
+        <button id="saveProfile">Save profile</button>
+      </div>
+      <p id="profileNote" role="status"></p>
+    </fieldset>
+    <fieldset id="effects" hidden disabled aria-label="Film effects">
+      <label for="effectPreset">Preset</label>
+      <select id="effectPreset" aria-label="Effect preset">
+        <option value="">Effect presets</option>
+      </select>
+      <div id="effectDials"></div>
+      <div class="line"><label for="effectSeed">Seed</label><input id="effectSeed" type="number" min="0" max="4294967295" value="0"></div>
+    </fieldset>
+    <fieldset id="motion" hidden aria-label="Video controls">
+      <div class="line"><button id="playClip">Play</button><output id="clipTime"></output><label><input type="checkbox" id="muteClip">Mute</label></div>
+      <input id="playhead" type="range" min="0" step="0.01" aria-label="Clip position">
+      <div class="line"><label>Start <input id="startClip" type="number" min="0" step=".01"></label><label>End <input id="endClip" type="number" min="0" step=".01"></label></div>
+      <div class="line"><label>Speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+      <label>FPS <select id="frameRate"><option value="0">Auto</option><option>4</option><option>8</option><option>12</option><option>16</option><option>24</option><option>30</option></select></label></div>
+    </fieldset>
+    <fieldset id="design" hidden aria-label="Studio and frames"></fieldset>
+    <fieldset id="masks" hidden disabled aria-label="Pro masks">
+      <div class="modes">
+        <button data-mask-kind="brush" aria-pressed="true">Brush</button>
+        <button data-mask-kind="erase">Erase</button>
+        <button data-mask-kind="radial">Radial</button>
+        <button data-mask-kind="linear">Linear</button>
+      </div>
+      <canvas id="maskCanvas" width="720" height="500" aria-label="Mask drawing canvas"></canvas>
+      <div class="cropRow">
+        <button id="maskInvert">Invert</button>
+        <button id="maskClear">Clear strokes</button>
+        <button id="maskUndo">Undo mask</button>
+      </div>
+      <div class="dial"><label for="maskExposure">Exposure</label><input id="maskExposure" type="range" min="-100" max="100" value="30"><output id="maskExposureValue">30</output></div>
+      <div class="dial"><label for="maskOpacity">Opacity</label><input id="maskOpacity" type="range" min="0" max="100" value="100"><output id="maskOpacityValue">100%</output></div>
+      <p id="maskLayersLabel">Mask layers, bottom to top. Erasers stay with the layer they follow.</p>
+      <ol id="maskLayers" aria-labelledby="maskLayersLabel"></ol>
+    </fieldset>
+    <p id="message" role="status"></p>
+    <p id="storage" role="status"></p>
+    
+  </aside>
+</main>
+<dialog id="recording"><h2>Exporting clip</h2><progress id="movieProgress" max="1" value="0"></progress><button id="stopExport">Cancel</button></dialog>
+<dialog id="editHistory" aria-labelledby="editHistoryTitle"><div class="batch-row"><h2 id="editHistoryTitle">Edit history</h2><button id="closeHistory" type="button">Close</button></div><p>Select a step to return to it.</p><ol id="historyList"></ol></dialog>
+<dialog id="batch" aria-labelledby="batchTitle">
+  <div class="batch-row">
+    <h2 id="batchTitle">Batch</h2>
+    <button id="closeBatch" type="button">Close</button>
+  </div>
+  <fieldset id="batchControls">
+    <div class="batch-row">
+      <span id="batchCount" role="status"></span>
+      <button id="batchAll" type="button">Select all</button>
+      <button id="batchNone" type="button">Clear selection</button>
+    </div>
+    <div id="batchList"></div>
+    <div class="batch-row">
+      <select id="batchScope" aria-label="Edits to apply">
+        <option value="crop">Crop only</option>
+        <option value="look">Look only</option>
+        <option value="both">Look + crop</option>
+        <option value="entire" selected>Entire edit</option>
+      </select>
+      <button id="batchCopy" type="button">Copy active edit</button>
+      <button id="batchPaste" type="button">Paste to selected</button>
+      <button id="batchFrame" type="button">Detect black bars</button>
+    </div>
+    <div class="batch-row">
+      <input id="batchName" type="text" maxlength="48" placeholder="Profile name" aria-label="Profile name">
+      <button id="batchSave" type="button">Save active edit</button>
+      <select id="batchProfiles" aria-label="Saved editing profile"></select>
+      <button id="batchApply" type="button">Apply to selected</button>
+      <button id="batchDelete" type="button">Delete profile</button>
+    </div>
+    <button id="batchExport" type="button">Download selected as ZIP</button>
+  </fieldset>
+  <progress id="batchProgress" hidden></progress>
+  <button id="batchCancel" type="button" hidden>Cancel</button>
+  <p id="batchStatus" role="status"></p>
+</dialog>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+  <h2 id="exportTitle">Export</h2>
+  <label>Format <select id="exportFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+  <label>Quality <input id="exportQuality" type="range" min="50" max="100" value="92"></label>
+  <label><input id="exportDouble" type="checkbox"> Plain 2× resampling</label>
+  <label>Scale <select id="exportScale"><option value="1">Original size</option><option value=".5">Half size</option></select></label>
+  <div class="batch-row"><button id="exportCancel" type="button">Cancel</button><button id="exportRun" type="button">Export</button></div>
+</dialog>
+<dialog id="projectDialog" aria-labelledby="projectTitle">
+  <div class="project-heading"><h2 id="projectTitle">Local project</h2><form method="dialog"><button type="submit">Close</button></form></div>
+  <div class="batch-row"><input id="projectName" maxlength="48" placeholder="Project name"><button id="projectSave" type="button">Save</button></div>
+  <label for="projectList">Saved projects</label><select id="projectList" disabled><option value="">No saved projects yet</option></select>
+  <div class="batch-row"><button id="projectOpen" type="button">Reopen</button><button id="projectDelete" type="button">Delete</button></div>
+  <div class="batch-row"><button id="settingsExport" type="button">Download settings</button><button id="settingsImport" type="button">Import settings</button></div>
+  <input id="settingsFile" type="file" accept="application/json,.json" hidden>
+  <p id="projectStatus" role="status"></p>
+</dialog>
+<script>
+  if (location.protocol === 'file:') {
+    document.querySelector('#label').textContent = 'Start the editor from VS Code'
+    document.querySelector('#message').textContent = 'Run npm.cmd run dev in the project terminal, then open http://127.0.0.1:5173/'
+  }
+</script>
+</body>
+</html>
+
+

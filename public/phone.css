@@ -1,0 +1,192 @@
+@media all {
+  :root { --deck:195px; --inset:14px; --sw:60px; --sh:70px; --paper:#fef9eb; --muted:#bcb6ac; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  html,body { height:100dvh; overflow:hidden }
+  body { display:flex; flex-direction:column; background:var(--theme-bg,#11100f); padding-top:env(safe-area-inset-top); -webkit-user-select:none; user-select:none }
+  button { touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+  button.mobile,.mobile { display:flex }
+  svg.mobile,header svg { display:block; width:22px; height:22px; stroke-width:1.55 }
+  body header,html[data-custom-theme] body header,body aside { border:0; border-radius:0; box-shadow:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none }
+  body header { flex:none; height:55px; flex-wrap:nowrap; padding:0 10px 0 6px; gap:0 }
+  body header button:not(#export),html[data-custom-theme] body header button:not(#export),footer button,.browse button,#favorite { min-width:44px; height:44px; padding:0; background:none; box-shadow:none; border:0 }
+  header #workspace,header .proHeader button { border-radius:99px; border:1px solid #ffffff18!important; background:#ffffff09!important }
+  #workspace svg { width:24px }
+  #open { order:1; font-size:0; gap:0 }
+  #open svg { width:25px;height:25px }
+  h1 { order:2; margin:auto; font:italic bold clamp(18px,5.65vw,23px) "Times New Roman",serif; letter-spacing:-.65px }
+  h1 img,header #export svg,header #export span,header #projectButton,.local,#active,.history span,.tool-heading,.proHeader,#family { display:none }
+  header #export { order:3; padding:0 10px; font-size:15px; min-height:44px }
+  #export:before { content:"Export ↑" }
+  body main, body main:has(#framed:not([hidden])) { height:auto; min-height:0; flex:1; display:flex; flex-direction:column }
+  body main .work,body main:has(#framed:not([hidden])) .work { flex:1; min-height:0; padding:0; display:grid; grid-template-rows:minmax(0,1fr) 48px }
+  #stage { min-height:0; margin:0 var(--inset) }
+  #balanceHint { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:2; white-space:nowrap; background:#000c; color:white; font:500 15px system-ui; border-radius:30px; padding:8px 13px; pointer-events:none }
+  footer { display:flex; min-height:0; height:48px; gap:0; padding:0 8px }
+  .history { display:contents }
+  #undo { order:-2 }
+  #redo { order:-1 }
+  #label { align-self:center; flex:1; text-align:center; font:500 11px ui-monospace,Consolas,monospace; letter-spacing:1.25px; text-overflow:ellipsis }
+  #label.sample { font-size:0; letter-spacing:0 }
+  #label.sample:before { content:"AMALFI   /   SAMPLE"; font-size:clamp(9px,2.8vw,11px); letter-spacing:1.2px; white-space:pre }
+  #size { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #before { font-size:0; gap:0; color:var(--muted) }
+  #before[aria-pressed=true] { color:var(--gold); background:none }
+  #more svg { stroke-width:4; color:var(--paper) }
+  body main aside,body main aside:has(#framed:not([hidden])) { flex:none; display:flex; overflow:visible; padding:0 0 env(safe-area-inset-bottom); background:var(--panel); min-height:0 }
+  aside>fieldset,aside>#mixer,aside>#framed,aside>#library { height:var(--deck); flex:none; margin:0; padding:6px 14px; overflow:auto; width:100%; min-width:0; overscroll-behavior:contain }
+  aside>.line,aside:has(#framed:not([hidden]))>.line { order:5; position:static; height:62px; border-top:1px solid #ffffff18; padding:0 5px }
+  #tools [data-panel=masks] { order:1 }
+  #tools { display:flex; flex-wrap:nowrap; gap:0; width:100%; overflow:auto }
+  #tools button,#tools button:is([aria-pressed=true],[aria-pressed=false]) { position:relative; display:flex; flex:1 0 48px; min-width:48px; height:60px; flex-direction:column; font-size:11px; font-weight:500; gap:5px; padding:0; background:none; border:0; box-shadow:none }
+  #tools button[aria-pressed=true]:after,.categories [aria-pressed=true]:after { content:""; position:absolute; top:0; width:20px; height:2px; background:var(--gold); border-radius:2px }
+  #tools button[data-panel=masks]:is([aria-pressed]) { font-size:0; gap:0 }
+  #tools button[data-panel=masks] span { font-size:11px; margin-top:5px }
+  [data-panel=mixer] path { fill:currentColor; fill-rule:evenodd }
+  aside>#library { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:44px minmax(0,1fr) 46px; padding:0; overflow:hidden }
+  .browse { margin:0; gap:0 }
+  #quickAuto { color:var(--gold); font-size:15px; padding:0 12px; flex:none }
+  #quickAuto svg { width:18px }
+  #bookmark { margin-right:4px; color:var(--muted) }
+  .categories,.prints,#tools,aside>fieldset { scrollbar-width:none }
+  .categories::-webkit-scrollbar,.prints::-webkit-scrollbar,#tools::-webkit-scrollbar,aside>fieldset::-webkit-scrollbar { display:none }
+  .categories { flex:1; overflow:auto; padding:0 12px; gap:13px; min-width:0 }
+  .categories button { position:relative; min-width:max-content; font-size:15px; font-weight:400; color:var(--muted) }
+  .categories button[aria-pressed=true] { color:var(--gold); font-weight:600 }
+  .categories [aria-pressed=true]:after { top:auto; bottom:4px; width:16px }
+  .prints { display:flex; align-items:center; gap:11px; overflow:auto hidden; padding:0 17px; min-width:0 }
+  #looks { display:contents }
+  .prints #original,#looks button { display:flex; flex:0 0 calc(var(--sw) + 4px); width:calc(var(--sw) + 4px); height:auto; border-radius:0; overflow:visible; gap:6px; padding:0; background:none; flex-direction:column; color:var(--paper); font-weight:400; font-size:11px; line-height:13px; white-space:nowrap; box-shadow:none }
+  .prints #original[aria-pressed=true],#looks [aria-pressed=true] { color:var(--gold); font-weight:600 }
+  #looks canvas,#neutral { width:var(--sw); height:var(--sh); object-fit:cover; border-radius:4px }
+  #looks [aria-pressed=true] canvas,#original[aria-pressed=true] canvas { outline:2px solid var(--gold); outline-offset:2px }
+  #empty { margin:0; text-align:center }
+  .adjust { display:grid; grid-template-columns:auto 1fr 44px 44px; align-items:center; padding:0 6px 0 17px; border:0; font-size:12px }
+  .adjust .line { display:contents }
+  #value { grid-column:3; grid-row:1; text-align:center; font-size:0 }
+  #value:before { content:attr(data-number); font:12px ui-monospace,monospace }
+  #intensity { grid-column:2; grid-row:1; min-width:0; appearance:none; background:transparent; padding:0 10px 0 24px }
+  #intensity::-webkit-slider-runnable-track { height:6px; border-radius:6px; background:linear-gradient(90deg,var(--gold) var(--progress),#ffffff20 var(--progress)) }
+  #intensity::-webkit-slider-thumb { appearance:none; width:36px; height:23px; margin-top:-8.5px; background:white; border-radius:20px; box-shadow:0 2px 6px #0004 }
+  #favorite svg { width:22px; height:22px; color:var(--muted) }
+  #message:not(:empty),#storage:not(:empty) { position:fixed; z-index:6; top:calc(56px + env(safe-area-inset-top)); left:5%; width:90%; text-align:center; border-radius:14px; padding:10px; background:#201f1ef5; pointer-events:none }
+  .phoneSheet[open] { position:fixed; inset:auto 0 0; margin:0; width:100%; max-width:none; padding:16px 18px max(22px,env(safe-area-inset-bottom)); display:grid; gap:10px; background:var(--panel); color:var(--paper); border:1px solid var(--edge); border-radius:24px 24px 0 0; max-height:85dvh }
+  .phoneSheet::backdrop { background:#0008 }
+  .phoneSheet .line button,.phoneSheet #reset { color:var(--gold) }
+  .phoneSheet summary { display:none }
+  .phoneSheet input,.phoneSheet select { font-size:16px }
+  .pro header>:not(.proHeader),.pro aside>.line,.pro #label,.pro #before svg,.pro #more { display:none }
+  .pro .proHeader { display:flex; align-items:center; justify-content:space-between; width:100%; padding:0 7px; font-weight:600 }
+  .pro header .proHeader button:not(#export) { padding:0 15px; color:var(--gold); font-size:16px }
+  .pro #stage { margin-inline:8px }
+  .pro #before { font-size:15px; color:var(--paper); margin:auto; padding-right:88px }
+  .pro #masks { height:215px }
+  .pro:has(#before[aria-pressed=true]) #maskCanvas { visibility:hidden }
+  @media(max-height:674px) { :root { --deck:182px; --inset:8px; --sw:49px; --sh:54px } }
+}
+@media all {
+  .dialHead { align-items:center; justify-content:space-between }
+  .dialHead button,#resetEffects { padding:0; color:var(--muted); background:none; font-weight:400 }
+  #fix { color:var(--gold); font-size:15px; font-weight:600 }
+  #resetEffects { float:right }
+  #effects>label,#adjustments p { display:none }
+  .dialStrip { align-items:center; overflow:auto; scrollbar-width:none; gap:14px; height:calc(var(--deck) - 102px) }
+  .dialStrip button { position:relative; min-width:60px; flex:none; flex-direction:column; gap:5px; background:none; padding:0; font-size:12px; font-weight:500; color:var(--muted) }
+  .dialStrip button[aria-pressed=true] { color:var(--gold) }
+  .dialStrip button span { font-variant-numeric:tabular-nums; font-size:13px; min-width:42px; line-height:38px; border-radius:24px; border:1px solid #ffffff28 }
+  .dialStrip button[aria-pressed=true] span { border-color:var(--gold); background:#ffda7914 }
+  .singleDial>.dial:not(.selected) { display:none }
+  .singleDial .dial input { min-width:0; width:100% }
+  .singleDial:not(#colorDials)>.dial input { appearance:none; background:none }
+  .singleDial:not(#colorDials)>.dial input::-webkit-slider-runnable-track { height:6px; background:linear-gradient(90deg,var(--gold) var(--progress),#ffffff20 var(--progress)); border-radius:4px }
+  .singleDial:not(#colorDials)>.dial input::-webkit-slider-thumb { appearance:none; width:36px; height:23px; margin-top:-8.5px; background:white; border-radius:20px; box-shadow:0 2px 6px #0004 }
+  #effects>.line { margin-top:10px }
+  #effectPreset { max-width:60% }
+  #mixer { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:44px 44px 44px 44px; padding:4px 9px }
+  #seasons { display:flex; gap:0; overflow:auto; scrollbar-width:none }
+  #seasons canvas { display:none }
+  #seasons button { flex:1; min-width:46px; font-size:12px }
+  #mixer .mixer-head { margin:0; gap:0 }
+  #mixer .mixer-head button { padding:0 5px; font-size:12px }
+  #picker span { font-size:0 }
+  #picker { gap:0 }
+  #channels,#colorDials,#mixStatus { grid-column:1/-1 }
+  #colorDials { grid-row:3/5 }
+  #mixer .color-actions { grid-column:1/-1; grid-row:5; margin-top:10px; border:0 }
+  #colorDials .dialStrip { height:44px; justify-content:space-evenly; gap:0 }
+  #colorDials .dialStrip button span { display:none }
+  #colorDials .dialStrip button[aria-pressed=true]:after { content:''; position:absolute; bottom:2px; width:16px; height:2px; background:var(--gold) }
+  #colorDials .dial:last-child { margin:0; padding:0; border:0 }
+  body:not(.pro) #reveal,body:not(.pro) #maskOptions { display:none }
+  .pro #before { padding:0 }
+  #reveal[aria-pressed=true] { color:var(--gold) }
+  #reveal path { fill:currentColor; fill-rule:evenodd }
+  #maskOptions svg { stroke-width:4 }
+  #maskCanvas.concealed { opacity:0 }
+  .pro #masks { position:relative; padding:0 13px; height:203px }
+  #masks .modes { background:none; padding:0; margin:0; gap:6px; flex-wrap:nowrap; height:44px }
+  #masks .modes button { min-height:34px; border-radius:20px; color:var(--paper); background:#ffffff0e; font-size:14px; min-width:0; padding:0 5px }
+  #masks .modes button[aria-pressed=true] { color:#11100f; background:var(--gold); box-shadow:none }
+  .maskHelp { align-items:center; height:44px; font-size:13px; color:var(--muted) }
+  #masks .dialStrip { height:50px }
+  #masks .dialStrip span { border:0; background:none; line-height:16px }
+  #masks .cropRow { margin-top:16px }
+  #masks #maskLayersLabel { font-size:13px; margin:10px 0 }
+  @media(max-width:360px) { #mixer #clearColor { font-size:11px } #seasons button { min-width:43px; font-size:11px } }
+}
+
+@media all {
+  :root { --panel:#1d1b19; --gold:#ffd87a }
+  :root[data-appearance=black] { --theme-bg:black; --panel:#0d0d0d }
+  :root[data-appearance=charcoal] { --theme-bg:#28292b; --panel:#36373b; --muted:#dadada }
+  body main aside:has(#mixer:not([hidden])) { padding:0 0 env(safe-area-inset-bottom); overflow:visible }
+  body main:has(#mixer:not([hidden])) .work { flex:1; min-height:0 }
+  #mixer .color-actions { margin-top:18px }
+  #drawer[open] { inset:0 auto 0 0; height:100dvh; max-height:100dvh; width:min(352px,86vw); border-radius:0; align-content:start; gap:4px; padding:calc(14px + env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom)) }
+  #drawer h2 { font:italic bold 32px "Times New Roman",serif; letter-spacing:-1px }
+  #drawer .line { margin-bottom:14px }
+  #drawer>button,#drawer section button { background:none; box-shadow:none; border:0; font-size:16px; color:var(--paper); font-weight:400; justify-content:flex-start; width:100%; gap:14px }
+  #drawer section { padding:14px 0; border-top:1px solid var(--edge) }
+  #drawer section p { padding-left:12px; color:var(--muted); font-size:13px }
+  #drawer section button:before { content:""; width:21px; height:21px; background:#11100f; border:1px solid #fff6; border-radius:50% }
+  #drawer section #black:before { background:black }
+  #drawer section #charcoal:before { background:#28292b }
+  #drawer section [aria-pressed=true]:after { content:"✓"; color:var(--gold); margin-left:auto }
+  #drawer [data-panel=smart] { grid-row:3 }
+  #drawer #openBatch { grid-row:4 }
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:960px) {
+  body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right) }
+  body main,body main:has(#framed:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) clamp(295px,44vw,390px); grid-template-rows:minmax(0,1fr) }
+  body main aside { justify-content:flex-end; min-width:0; overflow:hidden; --deck:min(195px,calc(100dvh - 117px - env(safe-area-inset-bottom))) }
+  body main .work { min-width:0 }
+  .pro #masks { height:100% }
+  #label { font-size:10px }
+  #size { display:none }
+  #tools button:is([aria-pressed]) { min-width:42px; flex-basis:42px }
+  #original,#looks button { font-size:11px }
+}
+:is(#adjustments,#effectDials) .dialStrip { gap:8px; margin:0 -14px; padding:0 12px }
+:is(#adjustments,#effectDials) .dialStrip button { min-width:65px; min-height:74px; font-size:11px; gap:7px; border-radius:0 }
+:is(#adjustments,#effectDials) .dialStrip button span { position:relative; display:grid; place-items:center; background:#2e2b29; color:var(--paper); width:46px; height:46px; border:0 }
+:is(#adjustments,#effectDials) .dialStrip button[aria-pressed=true] span { background:var(--gold); color:#11100f }
+.dialStrip button.changed span:after { content:""; width:8px; height:8px; position:absolute; right:0; top:0; border-radius:50%; border:1.4px solid var(--panel); background:var(--gold) }
+.dialStrip svg { width:23px; height:23px; stroke-width:1.55 }
+.dial-grain { stroke-dasharray:.7 3.2; stroke-width:2 }
+.dial-whites,.dial-highlights,.dial-contrast,.dial-prism { fill:currentColor; fill-rule:evenodd }
+#effects #effectPreset { padding:0 4px; border:0; background:none; color:var(--gold); font-size:15px; font-weight:600 }
+#effects>.line { margin-top:18px }
+#effects .dial { grid-template-columns:78px 1fr 36px }
+#effects output { text-align:right }
+#effects,#adjustments { padding-block:3px }
+html.viewer #tools button[aria-pressed] { background:none; border:0; box-shadow:none }
+html.viewer #looks button { flex:0 0 calc(var(--sw) + 4px) }
+html.viewer #tools button[data-panel=masks] { font-size:0 }
+html.viewer #tools button[data-panel=masks] span { font-size:11px }
+body #effects>.line,body #advancedDials { display:none }
+body aside #effects,body aside #adjustments { overflow:hidden; padding-block:3px; margin:0 }
+body #effects #effectPreset { height:44px; max-width:64%; font-size:15px; padding-left:3px }
+body #effects #resetEffects { float:right; font-size:12px }
+body #effects .dialStrip,body #adjustments .dialStrip { height:calc(var(--deck) - 94px) }
+#framed { grid-template-columns:minmax(0,1fr); grid-auto-rows:max-content }
+#framed #ratios button { border-radius:7px; padding:0 10px; font-size:14px }
+#framed #cropAxis { background:none; font-size:13px; border:none; padding:0 }
+#framed #cropDial { background:none; padding:0; border:0 }
