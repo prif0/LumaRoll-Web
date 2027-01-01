@@ -19,6 +19,7 @@ export async function checkViewer(browser,host){
     assert.ok(Math.abs(box.width/box.height-393/852)<.002)
     assert.ok(rail.x+rail.width<=box.x+1 && box.x+box.width<=width+1)
     await page.click('#workspace')
+    await page.locator('#drawer').evaluate(d=>Promise.all(d.getAnimations().map(a=>a.finished)))
     const drawer=await page.locator('#drawer').boundingBox()
     assert.ok(Math.abs(box.x-drawer.x)<2,JSON.stringify(drawer))
     await page.keyboard.press('Escape')

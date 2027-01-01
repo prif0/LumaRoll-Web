@@ -8,26 +8,14 @@ Try the LumaRoll iPhone photo editor in your browser. The viewer opens with an A
 
 ## Try it
 
-Open **First edit guide** for a seven-step walkthrough. The **?** button explains the active tool and opens the full help list. On a phone, find both in the top-left menu. Click **Sample photos** on desktop to hide or show the examples. Your browser remembers this choice.
+Open **First edit guide** for a seven-step walkthrough. The **?** button explains the active tool and opens the full help list. On a phone, find both in the top-left menu. Click **Sample photos** on desktop to hide or show the examples. Your browser remembers this choice. Hover over a scrolling row for paging arrows, or swipe on touchscreens. Crop includes an **Edges & profiles** panel for precise adjustments.
 
 1. On a computer, choose **Dark**, **Normal** or **Bright** to see how a look handles the same scene at different brightness levels. Try **Portrait** for skin tones, **Warm** for indoor color or **Detail** for fine texture. Each sample opens a new edit. Save your current work first.
 2. Use **Open photo** or the **+** in the phone to load your own image. The browser processes it locally.
 3. Pick a look and move **Intensity**. Try **Adjust → Quick fixes → Pick white balance** and tap a gray area. In **Effects**, try Scratches, Halation and Leak individually.
-4. Compare with the original using the split icon. Use the arrows to undo or redo, then **Export** to download a copy.
+4. Compare with the original using the split icon. Use the arrows to undo or redo, then **Export** to choose PNG or JPEG and save a copy.
 
 The desktop viewer scales a 393 × 852 layout to the available space. Turn off **Mobile view** to use the wide editor without losing your edit. On a phone the editor fills the screen directly.
-
-## Marketplace
-
-Use **Marketplace** at the top right, or open the phone menu. The separate designer starts with a copy of your edit. Return to the editor at any time. Your design stays in this tab until you reload.
-
-![Four-photo post in Marketplace](docs/marketplace.png)
-
-- **Four frames** combines four photos in a square, portrait post or story. Choose a numbered slot and add photos, or use **Use editor** to copy in your latest edit. Zoom and drag to reframe.
-- **Photo booth** stacks two, three or four prints. Adjust paper color and spacing.
-- **Cover story** adds a draggable music card. Search by song or artist, select a result, then resize the card or replace its artwork. You can also enter a title and upload a cover without a search.
-
-**Export PNG** saves a flattened image. The card includes only the artwork and name. Searches send the words you enter to [MusicBrainz](https://musicbrainz.org/) and may use [Apple’s catalog](https://itunes.apple.com/) if results are unavailable. Covers load from [Cover Art Archive](https://coverartarchive.org/) or Apple. Photos you import stay in the browser. Only use artwork you have permission to share.
 
 ## Run locally
 

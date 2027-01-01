@@ -68,7 +68,7 @@ try {
       },16)
       const click=HTMLAnchorElement.prototype.click
       HTMLAnchorElement.prototype.click=function(){url=this.href}
-      await document.querySelector('#export').onclick()
+      await document.querySelector('#exportRun').onclick()
       HTMLAnchorElement.prototype.click=click
       const ms=performance.now()-start
       clearInterval(timer)

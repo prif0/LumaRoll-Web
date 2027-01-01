@@ -12,11 +12,10 @@ const topics={
   }],
   framed:['Crop','Choose a ratio, then zoom, rotate, mirror or move the frame. Auto crop looks for black bars. Profiles save framing settings for another photo.'],
   masks:['Pro masks','Brush paints a selection. Erase removes parts of it. Drag a radial mask for an oval or a linear mask for a gradient. Feather softens edges. Opacity controls the strength. Apply keeps the layers. Cancel discards this session.'],
-  design:['Studio & frames','Choose a layout for one picture, then edit its caption, ink and type. Use Marketplace for several different photos.'],
+  design:['Studio & frames','Choose a layout for one picture, then edit its caption, ink and type.'],
   motion:['Video','Open one clip. Choose start and end points, speed, sound and frame rate. Playback previews your changes. Recording formats depend on the browser.'],
   review:['Compare, undo & history','Tap Before on a phone or hold it on desktop to see the original. The arrows undo and redo. More actions includes split view, zoom, reference matching and edit history.'],
-  projects:['Projects, batch & export','Projects save edits in this browser. Batch applies the same settings to multiple photos. Export saves a new file. Export options changes format and size.'],
-  market:['Marketplace','Create a four-photo post, print strip or cover card. Choose a numbered frame to replace its image. Drag a photo to reframe it or drag the music card to move it. Export downloads a separate PNG.']
+  projects:['Projects, batch & export','Projects save edits in this browser. Batch applies the same settings to multiple photos. Export lets you choose the format and size before saving a new file.'],
 }
 const steps=[
  ['Start with a photo','Use the current photo or press + to open one. Your original file stays untouched.','open'],
@@ -25,9 +24,11 @@ const steps=[
  ['Balance the light','Move Exposure a little to the right. Watch the brightest areas for lost detail.','exposure','adjustments'],
  ['Add texture','Try a little Grain. A value near 15 gives a subtle texture.','effect-grain','effects'],
  ['Compare','Tap Before to see the original, then tap again to return. On desktop, hold and release.','before'],
- ['Save a copy','Press Export to download your edit. Finish closes this guide without downloading.','export']
+ ['Save a copy','Press Export, choose a format and save your edit. Finish closes this guide without downloading.','export']
 ]
-export function wireViewer(renderEdit){
+export function wireViewer(){
+  document.addEventListener('pointerdown',()=>document.documentElement.setAttribute('data-pointer',''),true)
+  document.addEventListener('keydown',()=>document.documentElement.removeAttribute('data-pointer'),true)
   const drawer=get('drawer'), extras=get('extras'), start=get('startTour')
   function place(){
     const phone=document.documentElement.hasAttribute('data-phone')
@@ -47,9 +48,21 @@ export function wireViewer(renderEdit){
     get('samples').hidden=get('sampleStatus').hidden=!show
   }
   try{samples(localStorage.getItem('lumarroll.hideSamples')!=='yes')}catch{}
+  let morph
   toggle.onclick=()=>{
-    samples(get('samples').hidden)
-    try{localStorage.setItem('lumarroll.hideSamples',get('samples').hidden?'yes':'no')}catch{}
+    const show=toggle.getAttribute('aria-expanded')!=='true'
+    const grid=get('samples')
+    morph?.cancel()
+    grid.inert=false
+    samples(show)
+    try{localStorage.setItem('lumarroll.hideSamples',show?'no':'yes')}catch{}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    grid.hidden=false
+    grid.inert=!show
+    const open={height:grid.scrollHeight+'px',opacity:1,clipPath:'inset(0 round 10px)'}
+    const closed={height:'0px',opacity:0,clipPath:'inset(0 38% 0 38% round 22px)'}
+    morph=grid.animate(show?[closed,open]:[open,closed],{duration:290,easing:'cubic-bezier(.2,.8,.2,1)'})
+    morph.onfinish=()=>{grid.hidden=!show;grid.inert=false}
   }
   const help=get('featureHelp'), list=get('topics')
   get('help').onclick=()=>{
@@ -86,7 +99,8 @@ export function wireViewer(renderEdit){
     const [title,text,id,panel]=steps[n]
     if(panel)tab(panel).click()
     get('choose-'+id)?.click()
-    get(id).classList.add('tourTarget')
+    const target=get(id)
+    ;(target.matches('input[type=range]')?target.closest('.dial,.adjust')||target:target).classList.add('tourTarget')
     coach.querySelector('small').textContent='FIRST EDIT   '+(n+1)+' / '+steps.length
     coach.querySelector('strong').textContent=title
     coach.querySelector('p').textContent=text
@@ -106,16 +120,53 @@ export function wireViewer(renderEdit){
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!document.querySelector('dialog[open]'))guide(-1)
   })
-  const host=get('marketHost'),frame=host.querySelector('iframe')
-  get('marketOpen').onclick=()=>{
-    guide(-1)
-    drawer.close()
-    host.showModal()
-    const open=()=>frame.contentWindow.openDesigner(renderEdit,()=>host.close())
-    if(frame.contentWindow.openDesigner)open()
-    else{
-      frame.onload=open
-      frame.src=new URL('./market.html',import.meta.url)
+  wireStrips()
+}
+
+// One overlay follows the hovered row, so it never affects the strip's width.
+function wireStrips(){
+  const arrows=document.createElement('div')
+  arrows.className='pageArrows'
+  arrows.hidden=true
+  document.body.append(arrows)
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  let row=null
+  const directions=[-1,1].map(direction=>{
+    const button=document.createElement('button')
+    button.type='button'
+    button.setAttribute('aria-label',direction<0?'Previous page':'Next page')
+    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+    button.onclick=()=>{
+      if(!row)return
+      row.scrollBy({left:direction*Math.max(48,row.clientWidth-50),behavior:motion.matches?'instant':'smooth'})
     }
+    arrows.append(button)
+    return button
+  })
+  function update(){
+    if(!row||!row.clientWidth||row.scrollWidth<=row.clientWidth+1){
+      arrows.hidden=true
+      return
+    }
+    const r=row.getBoundingClientRect()
+    const zoom=Number(getComputedStyle(document.body).zoom)||1
+    const top=r.top/zoom+(row.matches('.dialStrip')?4:Math.min(14,r.height/(2*zoom)))
+    Object.assign(arrows.style,{left:r.left/zoom+'px',top:top+'px',width:r.width/zoom+'px'})
+    directions[0].disabled=row.scrollLeft<1
+    directions[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-1
+    arrows.hidden=false
   }
+  function track(next){
+    if(next===row)return
+    row=next
+    update()
+  }
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType==='touch'||arrows.contains(e.target))return
+    track(e.target.closest('.categories,.prints,.dialStrip,#ratios,#tools,#seasons,#channels,.modes'))
+  })
+  document.addEventListener('pointerout',e=>{if(!e.relatedTarget)track(null)})
+  document.addEventListener('scroll',()=>{if(row)update()},true)
+  window.addEventListener('resize',()=>track(null))
+  document.addEventListener('click',e=>{if(!arrows.contains(e.target))track(null)})
 }

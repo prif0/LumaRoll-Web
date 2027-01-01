@@ -249,7 +249,6 @@ aside>.line:first-child{gap:4px}
 #framed input,#framed select{font:inherit;font-variant-numeric:tabular-nums;border:1px solid #514d45;color:var(--paper);background:#171614;border-radius:10px;min-width:0;height:44px;padding:0 9px}
 #framed .cropRow :is(input,select){flex:1;width:0;font-size:.9rem}
 .cropSummary{justify-content:space-between}
-#croppedSize{font-size:.94rem;font-weight:600}
 #insets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #insets label{display:grid;gap:4px;font-size:.78rem;text-align:center;color:var(--muted)}
 #framed #insets input{padding:0 2px;text-align:center;font-size:.88rem}
@@ -465,4 +464,3 @@ html:not(.viewer) #tools [data-panel=design] { font-size:0 }
 #sampleOpen svg { width:17px; height:17px; stroke:currentColor; stroke-width:2 }
 #sampleStatus { margin:5px 6px; color:#aaa8a4; font:12px/1.5 system-ui }
 .pro #sampleRail :is(#samples,#sampleOpen) { opacity:.4; pointer-events:none }
-.movie #exportOptions { display:none }

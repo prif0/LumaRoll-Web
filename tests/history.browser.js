@@ -124,6 +124,7 @@ export async function checkRestoredExport(page) {
   assert.deepEqual(preview,[...expected])
   const download = page.waitForEvent('download')
   await page.locator('#export').click()
+  await page.locator('#exportRun').click()
   const png = await readFile(await (await download).path())
   const result = await page.evaluate(async bytes => {
     const source = await createImageBitmap(new Blob([new Uint8Array(bytes)],{type:'image/png'}))

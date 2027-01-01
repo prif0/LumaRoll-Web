@@ -22,9 +22,7 @@
 </nav>
 <div id="extras">
   <button id="help" aria-label="Feature help" title="Feature help">?</button>
-  <button id="marketOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v10h18V10M2 10l2-6h16l2 6q-2 4-5 0-2 4-5 0-2 4-5 0-3 4-5 0ZM9 20v-6h6v6"/></svg>Marketplace</button>
 </div>
-<dialog id="marketHost" aria-label="Marketplace"><iframe title="Marketplace designer"></iframe></dialog>
 <dialog id="featureHelp" aria-label="Feature help">
   <div><strong>Feature help</strong><button id="closeHelp">Done</button></div>
   <button id="guideHelp">Start first edit guide</button>
@@ -41,8 +39,7 @@
   <input hidden type="file" id="file" multiple accept="image/jpeg,image/png,image/webp,video/*">
   <button id="open" disabled><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Open photo</button>
     <button id="openBatch" type="button" hidden>Batch edit</button>
-  <button id="export" disabled><span>Save PNG</span><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
-  <button id="exportOptions" disabled><span>Export options</span></button>
+  <button id="export" aria-haspopup="dialog" disabled><span>Export</span><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
   <button id="historyButton" type="button" disabled>Edit history</button>
   <button id="projectButton" disabled><span>Project</span></button>
   <button id="themeButton" type="button">Theme</button>
@@ -156,9 +153,10 @@
       <div id="ratios" role="group" aria-label="Aspect ratio"></div>
       <div class="cropAxis"><select id="cropAxis" aria-label="Crop control"><option value="zoom">Zoom</option><option value="angle">Angle</option><option value="x">Horizontal</option><option value="y">Vertical</option></select><input type="range" step=".01" id="cropDial" aria-label="Crop adjustment"><output id="cropValue" for="cropDial"></output></div>
       <div class="cropRow cropSummary">
-        <output id="croppedSize"></output>
+        <button class="mobile" id="cropMore" aria-expanded="false">Edges &amp; profiles</button>
         <button id="cropView" aria-pressed="false">Preview crop</button>
       </div>
+      <div id="cropExtra">
       <div id="insets"></div>
       <p id="cropNote" role="status"></p>
       <h2>Crop profiles</h2>
@@ -172,6 +170,7 @@
         <button id="saveProfile">Save profile</button>
       </div>
       <p id="profileNote" role="status"></p>
+      </div>
     </fieldset>
     <fieldset id="effects" hidden disabled aria-label="Film effects">
       <label for="effectPreset">Preset</label>
@@ -251,12 +250,12 @@
   <p id="batchStatus" role="status"></p>
 </dialog>
 <dialog id="exportDialog" aria-labelledby="exportTitle">
-  <h2 id="exportTitle">Export</h2>
+  <h2 id="exportTitle">Export photo</h2>
   <label>Format <select id="exportFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
-  <label>Quality <input id="exportQuality" type="range" min="50" max="100" value="92"></label>
-  <label><input id="exportDouble" type="checkbox"> Plain 2× resampling</label>
+  <label id="qualityRow" hidden>Quality <input id="exportQuality" type="range" min="50" max="100" value="92"></label>
+  <label><input id="exportDouble" type="checkbox"> Enlarge 2×</label>
   <label>Scale <select id="exportScale"><option value="1">Original size</option><option value=".5">Half size</option></select></label>
-  <div class="batch-row"><button id="exportCancel" type="button">Cancel</button><button id="exportRun" type="button">Export</button></div>
+  <div class="batch-row"><button id="exportCancel" type="button">Cancel</button><button id="exportRun" type="button">Save PNG</button></div>
 </dialog>
 <dialog id="projectDialog" aria-labelledby="projectTitle">
   <div class="project-heading"><h2 id="projectTitle">Local project</h2><form method="dialog"><button type="submit">Close</button></form></div>

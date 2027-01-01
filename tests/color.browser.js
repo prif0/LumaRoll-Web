@@ -30,6 +30,7 @@ async function rendered(page) {
 async function savePixels(page) {
   const pending=page.waitForEvent('download')
   await page.locator('#export').click()
+  await page.locator('#exportRun').click()
   const bytes=await readFile(await (await pending).path())
   return page.evaluate(async data=>{
     const bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))]))

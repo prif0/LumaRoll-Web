@@ -195,7 +195,7 @@ export function setupPhone({startMasks,finishMasks,resetGroup,review,quickFix,re
   get('before').insertAdjacentHTML('beforeend',icon('compare'))
   get('before').setAttribute('aria-label','Before')
   get('open').setAttribute('aria-label','Open photo')
-  get('export').setAttribute('aria-label','Save PNG')
+  get('export').setAttribute('aria-label','Export')
   for(const name of ['library','adjustments','mixer','effects','framed','masks','motion']){
     tab(name).insertAdjacentHTML('afterbegin',icon(name))
 
@@ -243,7 +243,7 @@ export function setupPhone({startMasks,finishMasks,resetGroup,review,quickFix,re
   relocate(get('original'),prints,true)
   relocate(get('favorite'),one('.adjust'))
   relocate(one('.edit-presets'),saved)
-  for(const node of [tab('smart'),tab('design'),get('openBatch'),get('exportOptions'),get('themeButton')])relocate(node,workspace)
+  for(const node of [tab('smart'),tab('design'),get('openBatch'),get('themeButton')])relocate(node,workspace)
   for(const node of [get('historyButton'),one('.edit-transfer'),get('reset')])relocate(node,more)
   for(const d of [workspace,more])d.addEventListener('click',e=>{
     if(e.target.closest('button'))d.close()

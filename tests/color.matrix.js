@@ -105,7 +105,7 @@ try {
           }
           meanChange/=3*Math.ceil(base.length/(4*509))
           window.delivery=null
-          await get('export').onclick()
+          await get('exportRun').onclick()
           if(!window.delivery)throw Error('No PNG returned')
           const blob=await (await fetch(window.delivery)).blob()
           URL.revokeObjectURL(window.delivery)

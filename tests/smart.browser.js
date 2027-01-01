@@ -71,7 +71,8 @@ async function checkRecovery(page,click) {
   await click('Smart')
   await click('Low light')
   const download=page.waitForEvent('download')
-  await click('Save PNG')
+  await click('Export')
+  await page.locator('#exportRun').click()
   const png=await readFile(await (await download).path())
   const metrics=await page.evaluate(async encoded=>{
     const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))]))

@@ -617,7 +617,6 @@ function setBusy(value) {
   byId('open').disabled = busy
   byId('openBatch').disabled = busy
   byId('export').disabled = busy || !bitmap
-  byId('exportOptions').disabled=busy||!bitmap
   byId('projectButton').disabled=busy||!bitmap
   byId('before').disabled = busy || !bitmap
   for (const button of byId('looks').children) button.disabled = busy
@@ -948,9 +947,20 @@ byId('export').onclick = async () => {
   byId('exportScale').value='1'
   byId('exportDouble').checked=false
   byId('exportQuality').value='92'
-  byId('exportRun').click()
+  openExport()
 }
-byId('exportOptions').onclick=()=>byId('exportDialog').showModal()
+function exportSettings(){
+  const jpeg=byId('exportFormat').value==='jpeg'
+  byId('qualityRow').hidden=!jpeg
+  byId('exportRun').textContent=jpeg?'Save JPEG':'Save PNG'
+  byId('exportScale').disabled=byId('exportDouble').checked
+  if(byId('exportDouble').checked)byId('exportScale').value='1'
+}
+function openExport(){
+  exportSettings()
+  byId('exportDialog').showModal()
+}
+byId('exportFormat').onchange=byId('exportDouble').onchange=exportSettings
 byId('exportCancel').onclick=()=>byId('exportDialog').close()
 byId('exportRun').onclick=async()=>{
   byId('exportDialog').close()
@@ -1203,20 +1213,4 @@ if(bitmap)setupPhone({
   }
 })
 
-if(bitmap)wireViewer(async()=>{
-  if(busy)throw new Error('Wait for the current export to finish.')
-  if(movie.active)movie.pause()
-  finishSlider()
-  endBefore()
-  const copy=document.createElement('canvas')
-  await exportPhoto(copy,bitmap,currentLook(),timeline.current)
-  return copy
-})
-
-
-
-
-
-
-
-
+if(bitmap)wireViewer()

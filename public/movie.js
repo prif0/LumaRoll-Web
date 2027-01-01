@@ -85,8 +85,8 @@ export function wireMovie({frame,source,current,deliver,status}){
     if(!get('motion').hidden||!get('masks').hidden){const home=document.querySelector('[data-panel=library]');home.disabled=false;home.click()}
     tab.hidden=!on
     document.querySelector('[data-panel=masks]').hidden=on
-    get('export').querySelector('span').textContent=on?'Export clip':'Save PNG'
-    get('export').setAttribute('aria-label',on?'Export clip':'Save PNG')
+    get('export').querySelector('span').textContent=on?'Export clip':'Export'
+    get('export').setAttribute('aria-label',on?'Export clip':'Export')
     document.body.classList.toggle('movie',on)
     if(!on)return
     seek.max=start.max=end.max=video.duration

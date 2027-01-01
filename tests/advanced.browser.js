@@ -68,6 +68,7 @@ export async function checkEffectsMasksProjects(page) {
   const exportSamples = async () => {
     const pending=page.waitForEvent('download')
     await page.locator('#export').click()
+    await page.locator('#exportRun').click()
     const file=await pending
     const png=await readFile(await file.path())
     return page.evaluate(async encoded => {

@@ -57,7 +57,8 @@ export async function checkLooks(page, width, pixel) {
   for (const amount of [0,50,100]) {
     await slider.fill(String(amount))
     const download = page.waitForEvent('download')
-    await choose('Save PNG')
+    await choose('Export')
+    await page.locator('#exportRun').click()
     const data = await readFile(await (await download).path())
     const pixelValue = await page.evaluate(async bytes => {
       const img = await createImageBitmap(new Blob([Uint8Array.from(atob(bytes),c=>c.charCodeAt(0))]))

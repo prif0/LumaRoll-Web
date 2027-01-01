@@ -56,6 +56,7 @@ export async function checkProfiles(page){
     await p.locator('[data-panel=framed]').click()
   }
   const entry=async (id,text)=>{
+    if(await loc('cropMore').getAttribute('aria-expanded')==='false')await loc('cropMore').click()
     await loc(id).fill(text)
     await loc(id).press('Enter')
   }
@@ -77,6 +78,7 @@ export async function checkProfiles(page){
     await second.goto(page.url())
     await crop(second)
     await second.locator('#rotate').click()
+    await second.click('#cropMore')
     await second.locator('#profileName').fill('Framed')
     await second.locator('#saveProfile').click()
     await page.waitForFunction(()=>document.querySelector('#profileList').length===2)
@@ -91,6 +93,7 @@ export async function checkProfiles(page){
   await page.reload()
   await crop(page)
   await loc('rotate').click()
+  await loc('cropMore').click()
   await loc('saveProfile').click()
   assert.match(await loc('profileNote').textContent(),/unavailable/)
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),storage),'broken')
@@ -99,6 +102,7 @@ export async function checkProfiles(page){
   await crop(page)
   await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new DOMException('Storage full','QuotaExceededError')}})
   await loc('rotate').click()
+  await loc('cropMore').click()
   await loc('saveProfile').click()
   assert.match(await loc('profileNote').textContent(),/Could not save/)
   assert.equal(await loc('size').textContent(),'1402 × 1122')

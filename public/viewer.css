@@ -1,9 +1,8 @@
 #extras { display:flex; align-items:center; justify-content:flex-end; gap:8px }
-.viewer #extras,.viewer #coach,html.viewer body #marketHost { zoom:calc(1 / var(--phone-scale)) }
+.viewer #extras,.viewer #coach { zoom:calc(1 / var(--phone-scale)) }
 .viewer #extras { position:fixed; top:24px; right:24px; z-index:6 }
 #extras #help { padding:0; width:32px; min-width:32px; min-height:32px; height:32px; border:1px solid #ffffff35; border-radius:50%; color:var(--paper); font:bold 17px Georgia; background:#272626 }
-#extras #marketOpen,#sampleRail #startTour { min-height:42px; padding:0 14px; border:1px solid #ffffff22; background:#2c2a28; font:600 14px system-ui,sans-serif; color:var(--paper); border-radius:12px }
-#extras #marketOpen svg { width:19px; height:19px; fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round }
+#sampleRail #startTour { min-height:42px; padding:0 14px; border:1px solid #ffffff22; background:#2c2a28; font:600 14px system-ui,sans-serif; color:var(--paper); border-radius:12px }
 #sampleRail #startTour { color:var(--gold); margin-top:7px }
 #sampleToggle { padding:0 6px; justify-content:space-between; min-height:36px; margin-top:12px; font:600 11px system-ui,sans-serif; color:#c5c2ba; background:transparent; letter-spacing:1px; text-transform:uppercase }
 #sampleToggle span { font-size:18px }
@@ -28,18 +27,12 @@
 #coach button:disabled { opacity:.45 }
 .viewer #coach { left:auto; right:18px; width:clamp(180px,calc(50vw - 196.5px * var(--phone-scale) - 34px),298px) }
 .tourTarget { outline:2px solid #ffda79!important; outline-offset:-2px; border-radius:10px }
-input.tourTarget { outline-offset:-6px }
 body.pro #startTour,body.pro #guideHelp { display:none }
-html body #marketHost[open] { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; padding:0; margin:0; border:0; background:#181716; border-radius:0; overflow:hidden }
-#marketHost iframe { display:block; border:0; width:100%; height:100% }
 @media(max-width:1100px){
   .viewer #extras { right:10px; top:10px; flex-direction:column-reverse; align-items:end }
-  #extras #marketOpen { padding:0 9px; font-size:13px }
 }
 @media(max-aspect-ratio:11/10){
   .viewer #extras { top:10px; right:auto; left:10px; width:calc(var(--rail-space) - 20px); flex-direction:row }
-  .viewer #extras #marketOpen { font-size:12px; padding:0 6px }
-  .viewer #marketOpen svg { display:none }
   .viewer #sampleRail { padding-top:60px }
   .viewer #coach { left:4px; right:auto; width:calc(var(--rail-space) - 8px); top:100px }
 }
@@ -49,3 +42,93 @@ html[data-phone]:not(.viewer) #coach p { margin:3px 0 6px }
 html.viewer body main aside { border-radius:0 0 28px 28px }
 html.viewer body { padding-bottom:0 }
 html.viewer body main aside>.line { height:70px; padding-bottom:8px }
+
+button, input, output { font-variant-numeric:tabular-nums }
+html[data-phone] header { position:relative; justify-content:flex-start }
+html[data-phone] header h1 { position:absolute; left:50%; transform:translateX(-50%); margin:0; white-space:nowrap; pointer-events:none }
+html[data-phone] header #export { margin-left:auto; min-height:40px; height:40px; font-size:15px; border-radius:12px }
+html[data-phone] header button:is(#workspace,#projects,#open) { min-width:40px!important; width:40px; height:40px!important }
+html[data-phone] #framed { grid-template-rows:repeat(4,minmax(0,1fr)); gap:2px; padding:4px 10px; overflow:hidden; align-items:center }
+html[data-phone] #framed :is(button,input,select) { font-size:12px; min-height:32px; height:36px; padding:0 6px }
+html[data-phone] #framed .cropRow:has(#mirror) button { font-size:12px; padding-inline:3px }
+html[data-phone] #framed .cropSummary { gap:8px; justify-content:stretch }
+html[data-phone] #framed .cropSummary button { flex:1 }
+html[data-phone] #framed #ratios { margin-inline:-2px; padding:0 2px; height:40px }
+html[data-phone] #framed #ratios button { padding-inline:10px; font-size:14px }
+html[data-phone] #framed .cropAxis { min-height:36px; grid-template-columns:96px minmax(0,1fr) 46px }
+html[data-phone] #framed #cropDial { appearance:auto; background:transparent; border:none; padding:0 }
+#cropExtra { display:contents }
+html[data-phone] #framed:not(.detailsOpen) #cropExtra,
+html[data-phone] #framed.detailsOpen>:not(.cropSummary,#cropExtra),
+html[data-phone] #cropExtra h2 { display:none }
+html[data-phone] #framed.detailsOpen { grid-template-rows:36px minmax(0,1fr) }
+html[data-phone] #framed.detailsOpen #cropExtra { display:grid; gap:3px; grid-template-columns:minmax(0,1fr); align-self:stretch; align-content:start }
+html[data-phone] #framed #cropExtra :is(input,button,select) { min-height:29px; height:30px; font-size:12px; padding:0 6px }
+html[data-phone] #framed #cropExtra .cropRow { padding:0; margin:0; border:0 }
+html[data-phone] #insets label { gap:1px; font-size:11px }
+html[data-phone] #cropNote,html[data-phone] #profileNote { font-size:10px; margin:0; line-height:1.1 }
+html[data-phone] #cropNote { display:none }
+html[data-phone] #framed:not(.detailsOpen) #cropView { color:var(--gold) }
+html[data-phone] #framed #cropView[aria-pressed=true] { color:#191612 }
+#exportDialog[open] { padding:22px; gap:17px; border-radius:22px; font-size:14px }
+#exportDialog h2 { margin:0; font-size:18px }
+#exportDialog select { font-size:14px; padding:8px; background:#181716; color:var(--paper); border:1px solid #ffffff30; border-radius:9px }
+#exportDialog .batch-row button { flex:1; font-size:14px }
+#exportRun { background:var(--gold); color:#201d17 }
+html[data-pointer] body :focus-visible { outline:none }
+html body #exportDouble { order:1; width:18px; height:18px; margin:0 }
+html body #exportDialog label { min-height:36px }
+html[data-phone] .phoneSheet #reset span { display:inline; font-size:13px }
+html[data-phone] .phoneSheet #reset { width:100%; font-size:13px }
+html[data-phone] body #mixer { grid-template-rows:35px 35px 33px 1fr; gap:0; overflow:hidden; padding:2px 8px }
+html[data-phone] body #mixer .color-actions { grid-row:3; margin:0; padding:0; gap:6px }
+html[data-phone] #mixer :is(button,#channel) { min-height:30px; font-size:11px }
+html[data-phone] #mixer #channel { min-height:0 }
+html[data-phone] #mixer #colorDials { grid-row:4; min-width:0 }
+html[data-phone] #mixer #colorDials .dialStrip { height:34px }
+html[data-phone] #mixer #colorDials .dial { height:36px; margin:0 }
+html[data-phone] #mixer #colorDials input { height:34px }
+html[data-phone] #mixer #mixStatus:not(:empty) { position:absolute; bottom:100%; inset-inline:8px; background:#191817ed; padding:6px; border-radius:8px; pointer-events:none }
+html[data-phone] body main aside { position:relative }
+html body input[type=range]:focus-visible { outline:none }
+html body input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 3px #171613,0 0 0 5px var(--gold) }
+html body input[type=range]:focus-visible::-moz-range-thumb { box-shadow:0 0 0 3px #171613,0 0 0 5px var(--gold) }
+html body .dial.tourTarget,html body .adjust.tourTarget { outline:none!important; color:var(--gold); background:#ffda7912; box-shadow:inset 0 2px var(--gold) }
+html body button:focus-visible { outline:2px solid var(--gold); outline-offset:-3px }
+.pageArrows { position:fixed; z-index:9; transform:translateY(-50%); display:flex; justify-content:space-between; pointer-events:none }
+.pageArrows button { pointer-events:auto; padding:0; background:transparent; border:0; color:var(--gold); min-height:34px; width:34px; height:34px; box-shadow:none }
+.pageArrows button:disabled { opacity:0; pointer-events:none }
+.pageArrows svg { width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round }
+.pageArrows button:first-child svg { transform:rotate(180deg) }
+#sampleToggle span { transform:rotate(0); font-size:0 }
+#sampleToggle span:before { content:""; display:block; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg) }
+#sampleToggle[aria-expanded=false] span { transform:rotate(-90deg) }
+#sampleRail { scrollbar-width:thin }
+html[data-phone] #smart { display:grid; gap:3px; padding-block:4px; grid-template-rows:repeat(3,1fr) 18px 34px; overflow:hidden }
+html[data-phone] #smart .modes { margin:0; padding:2px; flex-wrap:nowrap }
+html[data-phone] #smart .modes button { min-height:30px; font-size:13px }
+html[data-phone] #smart #strength { height:32px }
+html[data-phone] #smart p { display:none }
+html[data-phone] #smart .line { font-size:12px; margin:0 }
+html[data-phone] .singleDial .dial { margin-block:0 }
+html[data-phone] #effects .dialStrip,html[data-phone] #adjustments .dialStrip { height:calc(var(--deck) - 100px) }
+@media(max-width:360px){
+  html[data-phone] header h1 { font-size:18px }
+  html[data-phone] header button:is(#workspace,#projects,#open) { width:33px; min-width:33px!important; height:34px!important }
+  html[data-phone] #framed .cropRow:has(#mirror) button { font-size:11px; padding-inline:2px }
+  html[data-phone] #framed .cropSummary button { font-size:11px }
+}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes liftPanel { from { opacity:0; transform:translateY(14px) scale(.98) } to { opacity:1; transform:translateY(0) scale(1) } }
+  @keyframes enterDrawer { from { opacity:.4; transform:translateX(-50px) } to { opacity:1; transform:translateX(0) } }
+  @keyframes revealPanel { from { opacity:.15; translate:0 5px } to { opacity:1; translate:0 0 } }
+  @keyframes shade { from { opacity:0 } to { opacity:1 } }
+  dialog[open] { animation:liftPanel .23s cubic-bezier(.22,1,.36,1) }
+  dialog[open]::backdrop { animation:shade .2s ease-out }
+  #drawer[open] { animation-name:enterDrawer }
+  .phoneSheet[open] { transform-origin:bottom center }
+  aside>fieldset:not([hidden]),#library:not([hidden]),.dial.selected,#coach:not([hidden]),#topics details[open] p,.pageArrows:not([hidden]),.proHeader { animation:revealPanel .18s ease-out }
+  #sampleToggle span,#viewSwitch span:after { transition:transform .26s ease,margin-left .26s ease }
+  #sampleToggle,#samples button,#tools button,.dialStrip button span,.pageArrows button { transition:background-color .16s,color .16s,opacity .15s,transform .16s }
+  #sampleToggle:active,.pageArrows button:active { transform:scale(.95) }
+}

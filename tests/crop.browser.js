@@ -27,6 +27,7 @@ async function loadFrame(page,width,height,top,right,bottom,left) {
 async function inspect(page){
   const pending=page.waitForEvent('download')
   await page.locator('#export').click()
+  await page.locator('#exportRun').click()
   const file=await pending
   const bytes=await readFile(await file.path())
   return page.evaluate(async data=>{
@@ -45,11 +46,19 @@ async function inspect(page){
 const red=[255,0,0,255],green=[0,255,0,255],blue=[0,0,255,255],yellow=[255,255,0,255]
 export async function checkCrop(page,width){
   const button=name=>page.getByRole('button',{name,exact:true})
-  const click=name=>width<600?button(name).tap():button(name).click()
+  async function cropDetails(show){
+    if(width<600 && await page.locator('#cropMore').getAttribute('aria-expanded')!==String(show))await page.tap('#cropMore')
+  }
+  const click=async name=>{
+    if(['Save profile','Apply','Delete'].includes(name))await cropDetails(true)
+    if(['Reset crop','Rotate 90°','Auto crop'].includes(name))await cropDetails(false)
+    return width<600?button(name).tap():button(name).click()
+  }
   const size=()=>page.locator('#size').textContent()
   const paint=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
   const inset=key=>page.locator('#inset-'+key)
   const set=async (key,value)=>{
+    await cropDetails(true)
     await inset(key).fill(value)
     await inset(key).press('Enter')
   }

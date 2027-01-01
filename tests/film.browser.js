@@ -48,6 +48,7 @@ export async function checkFilm(page){
   await wait()
   const pending=page.waitForEvent('download')
   await click('export')
+  await page.locator('#exportRun').click()
   const data=await readFile(await (await pending).path())
   const diff=await page.evaluate(async encoded=>{
     const img=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))]))

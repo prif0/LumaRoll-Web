@@ -87,7 +87,7 @@ try{
             else get('clearColor').click()
             const start=performance.now()
             window.delivery=null
-            await get('export').onclick()
+            await get('exportRun').onclick()
             if(!window.delivery)throw Error('Missing export')
             const blob=await (await fetch(window.delivery)).blob()
             URL.revokeObjectURL(window.delivery)

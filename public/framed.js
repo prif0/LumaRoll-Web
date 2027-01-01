@@ -1,4 +1,4 @@
-import {bounds,dimensions,full,edges,turn,rotateInsets,setInset,validProfile,conflict,ratios} from './crop.js'
+import {dimensions,full,edges,turn,rotateInsets,setInset,validProfile,conflict,ratios} from './crop.js'
 
 const get=id=>document.getElementById(id)
 const storageKey='lumaroll.crop.v1'
@@ -12,9 +12,24 @@ export function wireFramed({image,current,update,commit,refresh,findBars}){
   const list=get('profileList'),name=get('profileName'),view=get('cropView')
   const note=get('cropNote'),status=get('profileNote')
   const inputs={}
+  let toastTimer
+  new MutationObserver(()=>{
+    if(!document.documentElement.hasAttribute('data-phone')||area.hidden||note.textContent===guidance)return
+    const message=get('message'),text=note.textContent
+    message.textContent=text
+    clearTimeout(toastTimer)
+    toastTimer=setTimeout(()=>{if(message.textContent===text)message.textContent=''},2200)
+  }).observe(note,{childList:true})
   let result=false,drag=null,profiles=[],locked=false,storageError=''
   const active=()=>current()?.crop??full
   const editing=()=>!area.hidden&&!result
+  const more=get('cropMore')
+  function details(open){
+    area.classList.toggle('detailsOpen',open)
+    more.setAttribute('aria-expanded',String(open))
+    more.textContent=open?'Back to crop':'Edges & profiles'
+  }
+  more.onclick=()=>details(!area.classList.contains('detailsOpen'))
   const selected=()=>profiles.find(p=>p.name===list.value)
 
   function position(){
@@ -25,8 +40,9 @@ export function wireFramed({image,current,update,commit,refresh,findBars}){
     const {width,height}=dimensions(image(),crop)
     const scale=Math.min(frame.width/width,frame.height/height)
     const w=width*scale,h=height*scale
-    Object.assign(layer.style,{left:frame.left-stage.left+(frame.width-w)/2+'px',
-      top:frame.top-stage.top+(frame.height-h)/2+'px',width:w+'px',height:h+'px'})
+    const zoom=Number(getComputedStyle(document.body).zoom)||1
+    Object.assign(layer.style,{left:(frame.left-stage.left+(frame.width-w)/2)/zoom+'px',
+      top:(frame.top-stage.top+(frame.height-h)/2)/zoom+'px',width:w/zoom+'px',height:h/zoom+'px'})
     for(const edge of edges)box.style[edge]=crop[edge]*100+'%'
   }
   new ResizeObserver(position).observe(get('stage'))
@@ -134,7 +150,7 @@ export function wireFramed({image,current,update,commit,refresh,findBars}){
   get('clearCrop').onclick=()=>apply(full)
   view.onclick=()=>{
     result=!result
-    note.textContent=result?'This is the area Save PNG will export.':guidance
+    note.textContent=result?'This is the area that will be exported.':guidance
     refresh()
   }
   get('tools').addEventListener('click',()=>{result=false;note.textContent=guidance})
@@ -205,11 +221,11 @@ export function wireFramed({image,current,update,commit,refresh,findBars}){
   function sync(busy,before){
     locked=busy
     if(area.hidden){
+      if(area.classList.contains("detailsOpen"))details(false)
       layer.hidden=true
-      get('croppedSize').textContent=''
       return
     }
-    const crop=active(),rect=bounds(image(),crop)
+    const crop=active()
     get('mirror').setAttribute('aria-pressed',String(!!crop.mirrored))
     for(const button of optionsByRatio)button.setAttribute('aria-pressed',String(button.textContent===(crop.aspect||'Original')))
     setDial()
@@ -221,7 +237,6 @@ export function wireFramed({image,current,update,commit,refresh,findBars}){
     position()
     get('clearCrop').disabled=!current().crop
     get('saveProfile').disabled=!current().crop
-    get('croppedSize').textContent=rect.width+' × '+rect.height+' px'
     view.setAttribute('aria-pressed',String(result))
     view.textContent=result?'Edit crop':'Preview crop'
     if(!note.textContent)note.textContent=guidance
