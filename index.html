@@ -8,16 +8,33 @@
   <link rel="icon" href="./public/icon.png">
   <link rel="stylesheet" href="./public/editor.css">
   <link rel="stylesheet" id="phoneStyles" media="(max-width:760px), (max-height:500px) and (max-width:960px)" href="./public/phone.css">
+  <link rel="stylesheet" href="./public/viewer.css">
   <script type="module" src="./public/editor.js"></script>
   <script type="module" src="./public/themes.js"></script>
 </head>
 <body>
 <nav id="sampleRail" aria-label="Viewer controls">
-  <h2>Sample photos</h2>
+  <button id="sampleToggle" aria-expanded="true" aria-controls="samples">Sample photos <span aria-hidden="true">⌄</span></button>
   <div id="samples" role="group" aria-label="Load a sample photo"></div>
   <button type="button" id="sampleOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Open photo</button>
   <p id="sampleStatus" role="status">Each sample starts a new edit.</p>
+  <button id="startTour">First edit guide</button>
 </nav>
+<div id="extras">
+  <button id="help" aria-label="Feature help" title="Feature help">?</button>
+  <button id="marketOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v10h18V10M2 10l2-6h16l2 6q-2 4-5 0-2 4-5 0-2 4-5 0-3 4-5 0ZM9 20v-6h6v6"/></svg>Marketplace</button>
+</div>
+<dialog id="marketHost" aria-label="Marketplace"><iframe title="Marketplace designer"></iframe></dialog>
+<dialog id="featureHelp" aria-label="Feature help">
+  <div><strong>Feature help</strong><button id="closeHelp">Done</button></div>
+  <button id="guideHelp">Start first edit guide</button>
+  <div id="topics"></div>
+</dialog>
+<section hidden id="coach" aria-label="First edit guide">
+  <div><small></small><button id="endTour" aria-label="Exit guide">×</button></div>
+  <strong></strong><p aria-live="polite"></p>
+  <div><button id="tourBack">Back</button><button id="tourNext">Next</button></div>
+</section>
 <header>
   <button type="button" role="switch" aria-checked="false" id="viewSwitch"><span></span>Mobile view</button>
   <h1><img src="./public/icon.png" width="35" height="35" alt="">LumaRoll</h1>

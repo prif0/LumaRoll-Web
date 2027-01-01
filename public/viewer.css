@@ -1,0 +1,51 @@
+#extras { display:flex; align-items:center; justify-content:flex-end; gap:8px }
+.viewer #extras,.viewer #coach,html.viewer body #marketHost { zoom:calc(1 / var(--phone-scale)) }
+.viewer #extras { position:fixed; top:24px; right:24px; z-index:6 }
+#extras #help { padding:0; width:32px; min-width:32px; min-height:32px; height:32px; border:1px solid #ffffff35; border-radius:50%; color:var(--paper); font:bold 17px Georgia; background:#272626 }
+#extras #marketOpen,#sampleRail #startTour { min-height:42px; padding:0 14px; border:1px solid #ffffff22; background:#2c2a28; font:600 14px system-ui,sans-serif; color:var(--paper); border-radius:12px }
+#extras #marketOpen svg { width:19px; height:19px; fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round }
+#sampleRail #startTour { color:var(--gold); margin-top:7px }
+#sampleToggle { padding:0 6px; justify-content:space-between; min-height:36px; margin-top:12px; font:600 11px system-ui,sans-serif; color:#c5c2ba; background:transparent; letter-spacing:1px; text-transform:uppercase }
+#sampleToggle span { font-size:18px }
+#sampleToggle[aria-expanded=false] span { transform:rotate(-90deg) }
+#drawer #extras { justify-content:space-between; margin:8px }
+#drawer #startTour { color:var(--gold) }
+#featureHelp,#coach { background:#232221; color:#faf5ef; border:1px solid #ffffff28; border-radius:20px; padding:18px; font:15px/1.45 system-ui,sans-serif; width:min(390px,94vw); max-height:85dvh; overflow:auto; box-shadow:0 15px 36px #0005 }
+#featureHelp::backdrop { background:#0008 }
+#featureHelp>div:first-child,#coach>div { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#featureHelp button,#coach button { min-height:36px; font-size:14px; padding:0 12px }
+#guideHelp,#tourNext { background:#ffda79; color:#161410 }
+#guideHelp { margin:12px 0; width:100% }
+#topics details { border-top:1px solid #ffffff21; padding:11px 0 }
+#topics summary { cursor:pointer; font-weight:600 }
+#topics p,#coach p { margin:7px 0; color:#ccc7bf; font-size:14px }
+#topics b,#coach small { color:#ffda79 }
+#coach { position:fixed; z-index:10; width:280px; left:16px; top:100px; padding:14px }
+#coach small { font-weight:700; letter-spacing:1px }
+#coach #endTour { font-size:22px; background:transparent }
+#coach strong { font-size:18px }
+#coach p { margin-bottom:14px }
+#coach button:disabled { opacity:.45 }
+.viewer #coach { left:auto; right:18px; width:clamp(180px,calc(50vw - 196.5px * var(--phone-scale) - 34px),298px) }
+.tourTarget { outline:2px solid #ffda79!important; outline-offset:-2px; border-radius:10px }
+input.tourTarget { outline-offset:-6px }
+body.pro #startTour,body.pro #guideHelp { display:none }
+html body #marketHost[open] { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; padding:0; margin:0; border:0; background:#181716; border-radius:0; overflow:hidden }
+#marketHost iframe { display:block; border:0; width:100%; height:100% }
+@media(max-width:1100px){
+  .viewer #extras { right:10px; top:10px; flex-direction:column-reverse; align-items:end }
+  #extras #marketOpen { padding:0 9px; font-size:13px }
+}
+@media(max-aspect-ratio:11/10){
+  .viewer #extras { top:10px; right:auto; left:10px; width:calc(var(--rail-space) - 20px); flex-direction:row }
+  .viewer #extras #marketOpen { font-size:12px; padding:0 6px }
+  .viewer #marketOpen svg { display:none }
+  .viewer #sampleRail { padding-top:60px }
+  .viewer #coach { left:4px; right:auto; width:calc(var(--rail-space) - 8px); top:100px }
+}
+html[data-phone]:not(.viewer) #coach { top:calc(58px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:min(350px,95vw); padding:8px 12px; max-height:37dvh }
+html[data-phone]:not(.viewer) #coach strong { font-size:16px }
+html[data-phone]:not(.viewer) #coach p { margin:3px 0 6px }
+html.viewer body main aside { border-radius:0 0 28px 28px }
+html.viewer body { padding-bottom:0 }
+html.viewer body main aside>.line { height:70px; padding-bottom:8px }

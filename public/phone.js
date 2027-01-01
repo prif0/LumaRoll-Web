@@ -285,7 +285,8 @@ export function setupPhone({startMasks,finishMasks,resetGroup,review,quickFix,re
   const toggle=get('viewSwitch')
   function fitViewer(){
     if(!document.documentElement.classList.contains('viewer'))return
-    const scale=Math.min(innerHeight/852,(innerWidth-190)/393)
+    // Leave the outline and both rounded edges inside the viewport.
+    const scale=Math.min((innerHeight-20)/852,(innerWidth-190)/393)
     const space=innerWidth-393*scale
     const style=document.documentElement.style
     style.setProperty('--phone-scale',scale)

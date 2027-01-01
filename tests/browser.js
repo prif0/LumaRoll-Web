@@ -1,5 +1,6 @@
 import { checkMovie } from './movie.browser.js'
 import { checkViewer } from './viewer.browser.js'
+import { checkMarket } from './market.browser.js'
 import { checkFilm } from './film.browser.js'
 import { checkPhone } from './phone.browser.js'
 import { checkBatch } from './batch.browser.js'
@@ -30,6 +31,7 @@ try {
   console.log('PASS  Local server excludes private workspace files')
   browser = await chromium.launch({headless:true})
   await checkViewer(browser,host)
+  await checkMarket(browser,host)
   for (const [width, height] of [[1366,840],[390,844],[320,660]]) {
     const context = await browser.newContext({viewport:{width,height},hasTouch:width<600})
     const page = await context.newPage()

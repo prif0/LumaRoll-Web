@@ -15,6 +15,7 @@ import { meter, manual, auto, resolved, applyTone } from './tone.js'
 import { grade } from './grade.js'
 import { EditHistory } from './history.js'
 import { wireSamples,selectSample } from './samples.js'
+import { wireViewer } from './viewer.js'
 import { applyEffects, effectNames, effectPresets, advancedControls } from './effects.js'
 import { anchorMaskLayers, applyMasks } from './masks.js'
 import { openProjectsDB,saveProject,listProjects,deleteProject,projectSettings,parseProjectSettings } from './projects.js'
@@ -1200,6 +1201,16 @@ if(bitmap)setupPhone({
     if(apply)timeline.record(edit)
     refresh()
   }
+})
+
+if(bitmap)wireViewer(async()=>{
+  if(busy)throw new Error('Wait for the current export to finish.')
+  if(movie.active)movie.pause()
+  finishSlider()
+  endBefore()
+  const copy=document.createElement('canvas')
+  await exportPhoto(copy,bitmap,currentLook(),timeline.current)
+  return copy
 })
 
 

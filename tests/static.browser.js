@@ -34,6 +34,11 @@ try {
     await page.waitForFunction(()=>[...document.querySelectorAll('#samples img')].every(img=>img.naturalWidth))
     await page.getByRole('button',{name:'Portrait',exact:true}).click()
     await page.waitForFunction(()=>document.getElementById('label').textContent==='Portrait.png')
+    await page.click('#marketOpen')
+    const market=page.frameLocator('#marketHost iframe')
+    await market.locator('#save:enabled').waitFor()
+    assert.equal(await market.locator('#slots button').count(),4)
+    await market.locator('#back').click()
     await page.close()
   }
   for (const path of ['/PROGRESS.md','/README.md','/package.json','/tests/browser.js','/reference/ios/README.md','/.git/config']) {

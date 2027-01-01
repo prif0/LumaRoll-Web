@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Marketplace · LumaRoll</title>
+<link rel="stylesheet" href="market.css">
+<script type="module" src="market.js"></script>
+</head>
+<body>
+<header><button id="back">← Editor</button><h1>Marketplace</h1><button id="save">Export PNG ↑</button></header>
+<main>
+<nav aria-label="Templates">
+<h2>Templates</h2>
+<button data-type="grid" aria-pressed="true"><span class="tile grid"><i></i><i></i><i></i><i></i></span><span>Four frames<small>Instagram post</small></span></button>
+<button data-type="strip"><span class="tile strip"><i></i><i></i><i></i></span><span>Photo booth<small>2, 3 or 4 prints</small></span></button>
+<button data-type="solo"><span class="tile solo"><i></i></span><span>Cover story<small>Music card</small></span></button>
+</nav>
+<section id="stage">
+<canvas width="1080" height="1350" id="art" aria-label="Post preview. Drag to position the photo or music card."></canvas>
+<div id="dimensions"></div>
+</section>
+<aside>
+<h2>Layout</h2>
+<label id="formatRow">Format<select id="format"><option value="1350">Post · 4:5</option><option value="1080">Square · 1:1</option><option value="1920">Story · 9:16</option></select></label>
+<label id="countRow" hidden>Prints<select id="count"><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Paper<input type="color" id="paper" value="#f6f0e6"></label>
+<label>Spacing<input type="range" id="gap" min="0" max="65" value="24"></label>
+<h2>Photos</h2>
+<div id="slots" role="group" aria-label="Select a frame"></div>
+<div class="row"><button id="add">Add photos</button><button id="edit">Use editor</button></div>
+<input id="photos" type="file" accept="image/*" multiple hidden>
+<label>Zoom<input type="range" min="100" max="300" id="zoom" value="100"></label>
+<p id="tip">Pick a frame, then add one or more photos. Drag on the preview to reframe.</p>
+<h2><label>Music card<input type="checkbox" id="card"></label></h2>
+<section id="music" hidden>
+<form><input id="query" type="search" placeholder="Song or artist" aria-label="Song or artist" maxlength="90" required><button>Find</button></form>
+<p>Search uses MusicBrainz and Cover Art Archive, with Apple’s catalog as a fallback. Photos stay here.</p>
+<p id="searchStatus" role="status"></p>
+<div id="matches"></div>
+<input id="title" aria-label="Card title" placeholder="Your title" maxlength="80">
+<div class="row"><button id="changeCover">Custom cover</button><button id="useFrame">Use frame</button></div>
+<input id="cover" type="file" accept="image/*" hidden>
+<label>Card size<input type="range" id="cardSize" min="32" max="94" value="66"></label>
+<p>Drag the card to move it. Only the artwork and title appear in your PNG.</p>
+</section>
+<div id="status" role="status"></div>
+</aside>
+</main></body></html>
